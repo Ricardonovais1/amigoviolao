@@ -73,6 +73,10 @@ jobs:
         env:
           SITE_URL: ${{ steps.env.outputs.site_url }}
           NEXT_PUBLIC_FORMSPREE_ENDPOINT: ${{ secrets.NEXT_PUBLIC_FORMSPREE_ENDPOINT }}
+          # O pedido do PDF grátis dos vídeos (/pdf/<slug>): a Function URL da
+          # Lambda amigo-violao-material. Vazio, o formulário segue para o PDF
+          # sem gravar o e-mail na Brevo.
+          NEXT_PUBLIC_MATERIAL_ENDPOINT: ${{ secrets.NEXT_PUBLIC_MATERIAL_ENDPOINT }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
         run: npm run build
 
