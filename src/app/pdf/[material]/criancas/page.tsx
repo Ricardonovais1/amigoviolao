@@ -7,7 +7,7 @@ import { MATERIAIS, materialPorSlug } from "@/lib/materiais";
 // Obrigado do ALUNO (ou pai/mãe): o PDF no topo e, embaixo, a página do curso
 // para crianças com o preço do momento — o mesmo de /cursos/criancas, com a
 // campanha quando há uma. Sem oferta própria para quem baixa o PDF (decisão do
-// Ricardo, 26/11/2026): um desconto com relógio de 2 h no meio da Black seria
+// Ricardo, 26/11/2026): um desconto com relógio de 2 h no meio de uma campanha seria
 // urgência falsa, porque o preço não mudava no fim do relógio.
 
 export function generateStaticParams() {

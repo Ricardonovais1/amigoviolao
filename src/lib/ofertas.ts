@@ -89,46 +89,16 @@ export type Promocao = {
  * estreita a diferença de R$ 280 e mata o upgrade. Piso de 30% off sobre o
  * preço à vista — Estudantes R$ 460, Professores R$ 656.
  *
- * Black November 2026: 50% sobre o preço riscado, a âncora de sempre. Fica
- * acima do piso (24% / 20% abaixo do à vista normal) e o "Economize" do
- * PricingCTA continua saindo da própria âncora.
+ * Ligar uma promoção: preencher `nome`, `termina` (com fuso), os rótulos, o
+ * preço dos dois SKUs e um checkout Hotmart por página. O fim é conferido no
+ * build, então tirar o preço do ar exige um build depois de `termina`.
  */
-const PROMOCAO: Promocao | null = {
-  nome: "Black November",
-  termina: "2026-11-30T23:59:59-03:00",
-  terminaDia: "30/11",
-  terminaRotulo: "30/11 às 23h59",
-  preco: {
-    estudantes: { ancora: 987, aVista: 497 },
-    professores: { ancora: 1497, aVista: 747 },
-  },
-  // Ofertas Black November no Hotmart, conferidas no checkout em 04/11/2026:
-  // as quatro de Estudantes cobram R$ 497 e a de Professores, R$ 747.
-  checkout: {
-    criancas: "https://pay.hotmart.com/D16391337C?off=c04mxsj9",
-    iniciantes: "https://pay.hotmart.com/D16391337C?off=c93g1mdh",
-    classico: "https://pay.hotmart.com/D16391337C?off=9r4ozms0",
-    flamenco: "https://pay.hotmart.com/D16391337C?off=le11xkh1",
-    professores: "https://pay.hotmart.com/D16391337C?off=6131ddds",
-  },
-  // Decidido com o Ricardo em 18/11/2026, para a campanha de anúncios de
-  // Professores. Vale para toda compra até 30/11, venha ou não do anúncio.
-  // Sem limite de vagas: não anunciar número de vagas que não existe.
-  bonus: {
-    professores: {
-      titulo:
-        "Mentoria ao vivo: Domine o ensino de violão para crianças e iniciantes",
-      valor: 197,
-      descricao:
-        "Encontro ao vivo comigo em 09/12, às 20h, só para quem comprar até 30/11. Traga suas dúvidas de aula. Quem não puder ir recebe a gravação.",
-    },
-  },
-};
+const PROMOCAO: Promocao | null = null;
 
 /**
  * A promoção só vale no build se ainda não terminou E tiver checkout em todas
- * as páginas. A data é conferida na hora do build: o site é estático, então o
- * rebuild agendado para 01/12 (deploy-site.yml) é o que tira o preço do ar.
+ * as páginas. A data é conferida na hora do build: o site é estático, então só
+ * um build depois do fim tira o preço do ar.
  */
 function promocaoVigente(): Promocao | null {
   if (!PROMOCAO) return null;
