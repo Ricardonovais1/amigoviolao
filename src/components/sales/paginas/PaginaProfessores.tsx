@@ -107,7 +107,7 @@ const bio = [
 // + a credencial. Nada disso é bônus — chamar curso inteiro de brinde encolhe
 // a promessa em vez de aumentá-la.
 const valueStackCoreItems = [
-  "Curso PROVIC completo, com acesso por 2 anos",
+  "Curso PROVIC completo, com acesso vitalício",
   "VEM — Violão para Educadores Musicais: musicalização e aula em grupo",
   "Organização e condução das aulas: como escolher o próximo passo de cada aluno",
   "As 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico",
@@ -197,7 +197,7 @@ export const faqs = [
   {
     question: "Quanto tempo de acesso?",
     answer:
-      "São 2 anos de acesso a tudo — formação, trilhas e bônus — pela plataforma da Hotmart, numa única turma.",
+      "O acesso é vitalício, a tudo — formação, trilhas e bônus — pela plataforma da Hotmart, numa única turma.",
   },
   {
     question: "O que exatamente está incluído?",

@@ -41,7 +41,7 @@ export const faqs = defaultFaqs;
 const coreItems = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico (14 cursos)",
   "Jogos musicais interativos para manter a criança motivada",
-  "Acesso por 2 anos, com app para celular, tablet e TV",
+  "Acesso vitalício, com app para celular, tablet e TV",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -124,7 +124,7 @@ export default function PaginaCriancas({
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um quarto de uma mensalidade de aula particular."
+          eyebrow="Menos de um terço de uma mensalidade de aula particular."
           heading="Seu filho aprende hoje. A família inteira colhe os frutos amanhã."
           inclusions={null}
           checkoutUrl={checkout}

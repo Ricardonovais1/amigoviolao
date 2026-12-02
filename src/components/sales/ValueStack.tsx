@@ -6,7 +6,7 @@ import Reveal from "../Reveal";
 // futura herdar número errado sem ninguém perceber.
 const defaultCoreItems = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico",
-  "Acesso por 2 anos",
+  "Acesso vitalício",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];

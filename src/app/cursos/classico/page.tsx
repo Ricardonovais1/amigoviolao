@@ -123,7 +123,7 @@ const valueStackCoreItems = [
   "As 3 Trilhas completas — Clássico, Iniciantes e Infantil (14 cursos)",
   "Mais de 100 videoaulas de leitura, teoria, técnica e repertório",
   "20 quizzes interativos de teoria e leitura",
-  "Acesso por 2 anos, com app para celular, tablet e TV",
+  "Acesso vitalício, com app para celular, tablet e TV",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -232,7 +232,7 @@ export default function CursoDeClassicoPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um quarto de uma mensalidade de aula particular."
+          eyebrow="Menos de um terço de uma mensalidade de aula particular."
           heading="Construa uma formação sólida no violão clássico."
           ctaText="SIM! QUERO TOCAR VIOLÃO CLÁSSICO"
           inclusions={null}

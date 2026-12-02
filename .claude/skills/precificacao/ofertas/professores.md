@@ -13,7 +13,7 @@ Página: `/cursos/professores`.
 | Desconto exibido | 37,4% |
 | Diferença para o SKU Estudantes | R$ 280 |
 
-Parcela pela fórmula da tabela: `937 × 1,2411 ÷ 12 = 96,91`.
+Parcela pela fórmula da tabela: `937 × 1,24107 ÷ 12 = 96,91`.
 
 ### Como sustentar a âncora de 1.497
 
@@ -69,7 +69,7 @@ apoio que a sustenta:
 - **Materiais para usar em aula**: atividades imprimíveis, PDFs e áudios para
   baixar. São **core** — é o material da metodologia, não um brinde separável.
 - **Comunidade de professores** + suporte por WhatsApp.
-- **Acesso por 2 anos.**
+- **Acesso vitalício** (desde 02/12/2026; antes 2 anos).
 
 O certificado é **core, não bônus**. Ele é a única coisa que o SKU Estudantes
 nunca entrega — é o que justifica os R$ 280 de diferença e o que impede o

@@ -19,7 +19,7 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "O que exatamente está incluído no acesso?",
     answer:
-      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco). Mais os bônus, 2 anos de acesso e a comunidade de alunos.",
+      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco). Mais os bônus, acesso vitalício e a comunidade de alunos.",
   },
   {
     question: "O curso dá certificado?",
@@ -49,7 +49,7 @@ export const defaultFaqs: FaqItem[] = [
   },
   {
     question: "Quanto tempo terei acesso ao curso?",
-    answer: "Seu acesso é por 2 anos.",
+    answer: "Seu acesso é vitalício.",
   },
   {
     question: "Tem aplicativo para assistir às aulas?",
@@ -77,7 +77,7 @@ export const iniciantesFaqs: FaqItem[] = [
   {
     question: "O que exatamente está incluído no acesso?",
     answer:
-      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica), a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, 2 anos de acesso e a comunidade de alunos.",
+      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica), a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, acesso vitalício e a comunidade de alunos.",
   },
   {
     question: "O curso dá certificado?",
@@ -101,7 +101,7 @@ export const iniciantesFaqs: FaqItem[] = [
   },
   {
     question: "Por quanto tempo teremos acesso?",
-    answer: "Acesso por 2 anos à plataforma.",
+    answer: "Acesso vitalício à plataforma.",
   },
   {
     question: "E a garantia como funciona?",
@@ -134,7 +134,7 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "O que exatamente está incluído no acesso?",
     answer:
-      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, 2 anos de acesso e a comunidade de alunos.",
+      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, acesso vitalício e a comunidade de alunos.",
   },
   {
     question: "O curso dá certificado?",
@@ -158,7 +158,7 @@ export const classicoFaqs: FaqItem[] = [
   },
   {
     question: "Por quanto tempo teremos acesso?",
-    answer: "Acesso por 2 anos à plataforma.",
+    answer: "Acesso vitalício à plataforma.",
   },
   {
     question: "E a garantia como funciona?",
@@ -261,7 +261,7 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "O que exatamente está incluído no acesso?",
     answer:
-      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, 2 anos de acesso e a comunidade de alunos.",
+      "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos). Mais os bônus, acesso vitalício e a comunidade de alunos.",
   },
   {
     question: "O curso dá certificado?",
@@ -271,7 +271,7 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "Quanto tempo leva para estudar todo o conteúdo?",
     answer:
-      "O curso é denso: há material para um a dois anos de estudo dedicado. Não é um conteúdo para maratonar, e sim para voltar a ele conforme a sua técnica amadurece — por isso o acesso é de 2 anos.",
+      "O curso é denso: há material para um a dois anos de estudo dedicado. Não é um conteúdo para maratonar, e sim para voltar a ele conforme a sua técnica amadurece — por isso o acesso é vitalício.",
   },
   {
     question: "Quantas horas de estudo precisa por dia para ter resultados?",
@@ -285,7 +285,7 @@ export const flamencoFaqs: FaqItem[] = [
   },
   {
     question: "Por quanto tempo teremos acesso?",
-    answer: "Acesso por 2 anos à plataforma.",
+    answer: "Acesso vitalício à plataforma.",
   },
   {
     question: "E a garantia como funciona?",

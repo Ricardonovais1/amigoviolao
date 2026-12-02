@@ -35,7 +35,9 @@ export const SKU_DA_PAGINA: Record<PaginaVenda, SkuId> = {
 };
 
 /** Juros que o Hotmart pratica no 12x. Quem calcula de verdade é a plataforma. */
-const FATOR_PARCELAMENTO = 1.2411;
+// 1,24107 e não 1,2411: é o fator que reproduz ao centavo as parcelas que o
+// Hotmart mostra (987 → 102,08; 1.497 → 154,82; 657 → 67,95; 937 → 96,91).
+const FATOR_PARCELAMENTO = 1.24107;
 const PARCELAS = 12;
 
 /** Valor da parcela derivado do preço à vista — nunca digitado à mão. */
@@ -51,11 +53,14 @@ type Preco = {
   aVista: number;
 };
 
+/**
+ * Preço cheio, sem desconto, desde 02/12/2026 (decisão do Ricardo): âncora
+ * igual ao à vista, então a página não mostra preço riscado nem "Economize".
+ * Até 01/12 era 987 riscado → 657 (Estudantes) e 1.497 → 937 (Professores).
+ */
 const PRECO_PADRAO: Record<SkuId, Preco> = {
-  // 987 e não 997: a diferença para o preço à vista precisa fechar em R$ 330
-  // redondos, que é o número que a página anuncia como economia.
-  estudantes: { ancora: 987, aVista: 657 },
-  professores: { ancora: 1497, aVista: 937 },
+  estudantes: { ancora: 987, aVista: 987 },
+  professores: { ancora: 1497, aVista: 1497 },
 };
 
 export type Promocao = {
@@ -175,12 +180,14 @@ export function valorDoUpgrade(): number {
  * recibo. Todas entregam a mesma turma.
  */
 const CHECKOUT: Record<PaginaVenda, string> = {
-  criancas: "https://pay.hotmart.com/D16391337C?off=qjvbqgvs",
-  iniciantes: "https://pay.hotmart.com/D16391337C?off=ku418bn6",
-  classico: "https://pay.hotmart.com/D16391337C?off=nn1uvh6n",
-  flamenco: "https://pay.hotmart.com/D16391337C?off=s4iia9gp",
-  professores:
-    "https://pay.hotmart.com/D16391337C?off=u486ufop&bid=1786198009168",
+  // Ofertas de preço cheio (R$ 987 / R$ 1.497), criadas em 02/12/2026 e
+  // conferidas no Hotmart. As antigas (ku418bn6, nn1uvh6n, s4iia9gp,
+  // qjvbqgvs, u486ufop) cobram 657 / 937 e não podem voltar para cá.
+  criancas: "https://pay.hotmart.com/D16391337C?off=qlsysith&bid=1796231899975",
+  iniciantes: "https://pay.hotmart.com/D16391337C?off=y65rnyvn",
+  classico: "https://pay.hotmart.com/D16391337C?off=b7ykig1m",
+  flamenco: "https://pay.hotmart.com/D16391337C?off=5wvjdf48",
+  professores: "https://pay.hotmart.com/D16391337C?off=ffvkj5xg",
 };
 
 export function checkoutDaPagina(pagina: PaginaVenda): string {
