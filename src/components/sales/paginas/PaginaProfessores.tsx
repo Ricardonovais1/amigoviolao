@@ -15,6 +15,8 @@ import TextTestimonials from "@/components/sales/TextTestimonials";
 import ImageTestimonials from "@/components/sales/ImageTestimonials";
 import ProfessorsShowcase from "@/components/sales/ProfessorsShowcase";
 import Trilhas from "@/components/sales/Trilhas";
+import GuitPlayIncluso from "@/components/sales/GuitPlayIncluso";
+import LicencaMateriais from "@/components/sales/LicencaMateriais";
 import PricingCTA from "@/components/sales/PricingCTA";
 import ValueStack from "@/components/sales/ValueStack";
 import Guarantee from "@/components/sales/Guarantee";
@@ -23,7 +25,9 @@ import Faq from "@/components/sales/Faq";
 import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import { WHATSAPP_COURSE_MESSAGES } from "@/lib/links";
 import {
+  GUITPLAY_NA_FORMACAO,
   TRILHAS,
+  VALOR_GUITPLAY_NA_FORMACAO,
   bonusDaPagina,
   checkoutDaPagina,
   formatarBRL,
@@ -113,8 +117,29 @@ const valueStackCoreItems = [
   "As 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico",
   "Certificação de 45h após aprovação nas avaliações",
   "Atividades imprimíveis, PDFs e áudios para usar nas suas aulas",
+  "Licença de uso de todo o material do Amigo Violão em PDF com os seus alunos",
   "Comunidade de professores Amigo Violão e suporte por WhatsApp",
   "Garantia de 30 dias",
+];
+
+// Os 12 meses de GuitPlay e a licença dos PDFs são INCLUSÃO, não bônus: o app
+// passa do teto de R$ 197 de um bônus, e a licença não é um entregável à parte.
+// Por isso ficam em destaque, com o preço de quem assina ao lado, e fora da
+// soma do totalNote (regra de âncora — ver .claude/skills/precificacao).
+const valueStackHighlights = [
+  {
+    tag: `${GUITPLAY_NA_FORMACAO.meses} meses`,
+    label: `GuitPlay, plano ${GUITPLAY_NA_FORMACAO.plano}`,
+    value: formatarInteiroBRL(VALOR_GUITPLAY_NA_FORMACAO),
+    description:
+      "O Método Amigo Violão pronto para atribuir, os quatro estúdios, os jogos, a prática em casa no celular do aluno, o acompanhamento, a sua página e as propostas.",
+  },
+  {
+    tag: "Licença",
+    label: "Todo o material do Amigo Violão em PDF",
+    description:
+      "Imprima, entregue e mande às famílias dos seus alunos, quantas vezes quiser, sem pagar direitos.",
+  },
 ];
 
 const valueStackBonuses = bonus.map((b) => ({
@@ -202,7 +227,22 @@ export const faqs = [
   {
     question: "O que exatamente está incluído?",
     answer:
-      "A formação docente (PROVIC, VEM e o módulo de organização e condução das aulas), as 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico, com 14 cursos entre elas — a certificação de 45 horas, a comunidade de professores e os bônus de carreira: o Calendário do Professor, o Guia de Precificação e Captação de Alunos e o Kit de Credenciamento.",
+      "A formação docente (PROVIC, VEM e o módulo de organização e condução das aulas), as 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico, com 14 cursos entre elas — a certificação de 45 horas, 12 meses do GuitPlay no plano Professor, a licença de uso de todo o material do Amigo Violão em PDF com os seus alunos, a comunidade de professores e os bônus de carreira: o Calendário do Professor, o Guia de Precificação e Captação de Alunos e o Kit de Credenciamento.",
+  },
+  {
+    question: "O que é o GuitPlay e como funciona o ano grátis?",
+    answer:
+      `O GuitPlay é o app do Amigo Violão para professores de violão: você escreve o material nos quatro estúdios (gráfico, Big TAB, cifras e partituras), atribui músicas, jogos e tarefas a cada aluno, ele pratica em casa pelo celular e você acompanha o que aconteceu durante a semana. O Método Amigo Violão já vem lá dentro, pronto para usar. Quem faz a Formação recebe ${GUITPLAY_NA_FORMACAO.meses} meses do plano ${GUITPLAY_NA_FORMACAO.plano} sem pagar nada a mais — quem assina à parte paga ${formatarInteiroBRL(GUITPLAY_NA_FORMACAO.mensal)} por mês. O acesso não é automático: depois da sua inscrição, a nossa equipe gera o seu acesso ao GuitPlay e envia para você.`,
+  },
+  {
+    question: `O que acontece com o GuitPlay depois dos ${GUITPLAY_NA_FORMACAO.meses} meses?`,
+    answer:
+      `Você decide. Se quiser continuar com o plano ${GUITPLAY_NA_FORMACAO.plano}, é só assinar. Se não, a sua conta continua no plano gratuito do GuitPlay. O acesso aos cursos da Formação é vitalício e não depende do app.`,
+  },
+  {
+    question: "Posso usar os PDFs do Amigo Violão com os meus alunos?",
+    answer:
+      "Pode — esse é justamente um dos diferenciais da Formação. Todo o material do Amigo Violão em PDF fica licenciado para você usar nas suas aulas: imprimir quantas cópias quiser, entregar e enviar aos seus alunos e às famílias, em aula particular, em grupo, online ou na escola onde você trabalha. Cada PDF que você baixa vem identificado com os seus dados de aluno, e é isso que faz dele a sua licença. Ela é pessoal: não inclui revender o material, publicá-lo na internet nem repassá-lo a outros professores.",
   },
   {
     question: "Quais são os bônus?",
@@ -280,7 +320,7 @@ export default function PaginaProfessores({
       <main className="flex-1 zoom-images">
         {topo}
         <PromoBanner
-          text="🎸 Formação + 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia"
+          text="🎸 Formação + 14 cursos inclusos • 📱 1 ano de GuitPlay grátis • 🛡️ 30 dias de garantia"
           color="teal"
         />
         <ProvicHero />
@@ -332,6 +372,10 @@ export default function PaginaProfessores({
           rotuloSecundario="Também incluso"
         />
 
+        <GuitPlayIncluso />
+
+        <LicencaMateriais />
+
         <ProvicFeatures />
 
         <ProvicTeachers />
@@ -352,6 +396,7 @@ export default function PaginaProfessores({
         <ValueStack
           heading="Tudo o que você recebe hoje:"
           coreItems={valueStackCoreItems}
+          highlights={valueStackHighlights}
           bonuses={valueStackBonuses}
           bonusesIntro="O curso te ensina a ensinar — os bônus te ensinam a viver disso."
           totalNote={`Somando apenas os bônus, são ${formatarInteiroBRL(

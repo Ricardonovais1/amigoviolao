@@ -368,6 +368,34 @@ export function bonusDaPagina(pagina: PaginaVenda): Bonus[] {
   return daCampanha ? [...fixos, daCampanha] : fixos;
 }
 
+/**
+ * 12 meses do GuitPlay, plano Professor, dentro da Formação (decidido em
+ * 02/12/2026, na página desde 08/12/2026).
+ *
+ * É INCLUSÃO DO PACOTE, NÃO BÔNUS: vale mais que o teto de R$ 197 de um bônus,
+ * então não entra em BONUS_PROFESSORES nem em totalDosBonus — a página mostra
+ * o preço de quem assina ao lado, sem somar a nada (regra de âncora).
+ *
+ * O valor mostrado é o de R$ 27 por mês, o preço que o guitplay.com cobra
+ * HOJE de quem assina o plano Professor (`amigo-violao-app/apps/site/dados/
+ * planos.ts`, campo `centavos`). Decisão do Ricardo em 08/12/2026: o preço de
+ * tabela (R$ 59 / R$ 590, campo `depois`) fazia quem comparasse com o site do
+ * GuitPlay estranhar. Se o preço do app mudar, muda aqui também.
+ *
+ * O ACESSO NÃO É AUTOMÁTICO (08/12/2026): é gerado pela equipe depois da
+ * inscrição. A página diz isso no FAQ; mudar lá quando o webhook existir.
+ */
+export const GUITPLAY_NA_FORMACAO = {
+  plano: "Professor",
+  meses: 12,
+  mensal: 27,
+  url: "https://guitplay.com",
+} as const;
+
+/** O que custam os 12 meses para quem assina à parte (12 × R$ 27). */
+export const VALOR_GUITPLAY_NA_FORMACAO =
+  GUITPLAY_NA_FORMACAO.mensal * GUITPLAY_NA_FORMACAO.meses;
+
 /** Soma exibida no "e mais estes bônus". Idêntica em todas as páginas de estudante. */
 export function totalDosBonus(pagina: PaginaVenda): number {
   return bonusDaPagina(pagina).reduce((soma, b) => soma + b.valor, 0);
