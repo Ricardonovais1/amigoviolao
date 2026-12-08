@@ -35,7 +35,9 @@ export const SKU_DA_PAGINA: Record<PaginaVenda, SkuId> = {
 };
 
 /** Juros que o Hotmart pratica no 12x. Quem calcula de verdade é a plataforma. */
-const FATOR_PARCELAMENTO = 1.2411;
+// 1,24107 e não 1,2411: é o fator que reproduz ao centavo as parcelas que o
+// Hotmart mostra (987 → 102,08; 1.497 → 154,82; 657 → 67,95; 937 → 96,91).
+const FATOR_PARCELAMENTO = 1.24107;
 const PARCELAS = 12;
 
 /** Valor da parcela derivado do preço à vista — nunca digitado à mão. */
@@ -51,11 +53,14 @@ type Preco = {
   aVista: number;
 };
 
+/**
+ * Preço cheio, sem desconto, desde 02/12/2026 (decisão do Ricardo): âncora
+ * igual ao à vista, então a página não mostra preço riscado nem "Economize".
+ * Até 01/12 era 987 riscado → 657 (Estudantes) e 1.497 → 937 (Professores).
+ */
 const PRECO_PADRAO: Record<SkuId, Preco> = {
-  // 987 e não 997: a diferença para o preço à vista precisa fechar em R$ 330
-  // redondos, que é o número que a página anuncia como economia.
-  estudantes: { ancora: 987, aVista: 657 },
-  professores: { ancora: 1497, aVista: 937 },
+  estudantes: { ancora: 987, aVista: 987 },
+  professores: { ancora: 1497, aVista: 1497 },
 };
 
 export type Promocao = {
@@ -74,6 +79,12 @@ export type Promocao = {
    * vazio desliga a promoção inteira no build (ver `promocaoVigente`).
    */
   checkout: Record<PaginaVenda, string>;
+  /**
+   * Bônus que só existe para quem compra durante a campanha. Entra no fim da
+   * lista de bônus do SKU e sai do site junto com o preço, no rebuild depois
+   * do `termina`.
+   */
+  bonus?: Partial<Record<SkuId, Bonus>>;
 };
 
 /**
@@ -83,34 +94,16 @@ export type Promocao = {
  * estreita a diferença de R$ 280 e mata o upgrade. Piso de 30% off sobre o
  * preço à vista — Estudantes R$ 460, Professores R$ 656.
  *
- * Black November 2026: 50% sobre o preço riscado, a âncora de sempre. Fica
- * acima do piso (24% / 20% abaixo do à vista normal) e o "Economize" do
- * PricingCTA continua saindo da própria âncora.
+ * Ligar uma promoção: preencher `nome`, `termina` (com fuso), os rótulos, o
+ * preço dos dois SKUs e um checkout Hotmart por página. O fim é conferido no
+ * build, então tirar o preço do ar exige um build depois de `termina`.
  */
-const PROMOCAO: Promocao | null = {
-  nome: "Black November",
-  termina: "2026-11-30T23:59:59-03:00",
-  terminaDia: "30/11",
-  terminaRotulo: "30/11 às 23h59",
-  preco: {
-    estudantes: { ancora: 987, aVista: 497 },
-    professores: { ancora: 1497, aVista: 747 },
-  },
-  // Ofertas Black November no Hotmart, conferidas no checkout em 04/11/2026:
-  // as quatro de Estudantes cobram R$ 497 e a de Professores, R$ 747.
-  checkout: {
-    criancas: "https://pay.hotmart.com/D16391337C?off=c04mxsj9",
-    iniciantes: "https://pay.hotmart.com/D16391337C?off=c93g1mdh",
-    classico: "https://pay.hotmart.com/D16391337C?off=9r4ozms0",
-    flamenco: "https://pay.hotmart.com/D16391337C?off=le11xkh1",
-    professores: "https://pay.hotmart.com/D16391337C?off=6131ddds",
-  },
-};
+const PROMOCAO: Promocao | null = null;
 
 /**
  * A promoção só vale no build se ainda não terminou E tiver checkout em todas
- * as páginas. A data é conferida na hora do build: o site é estático, então o
- * rebuild agendado para 01/12 (deploy-site.yml) é o que tira o preço do ar.
+ * as páginas. A data é conferida na hora do build: o site é estático, então só
+ * um build depois do fim tira o preço do ar.
  */
 function promocaoVigente(): Promocao | null {
   if (!PROMOCAO) return null;
@@ -187,12 +180,14 @@ export function valorDoUpgrade(): number {
  * recibo. Todas entregam a mesma turma.
  */
 const CHECKOUT: Record<PaginaVenda, string> = {
-  criancas: "https://pay.hotmart.com/D16391337C?off=qjvbqgvs",
-  iniciantes: "https://pay.hotmart.com/D16391337C?off=ku418bn6",
-  classico: "https://pay.hotmart.com/D16391337C?off=nn1uvh6n",
-  flamenco: "https://pay.hotmart.com/D16391337C?off=s4iia9gp",
-  professores:
-    "https://pay.hotmart.com/D16391337C?off=u486ufop&bid=1786198009168",
+  // Ofertas de preço cheio (R$ 987 / R$ 1.497), criadas em 02/12/2026 e
+  // conferidas no Hotmart. As antigas (ku418bn6, nn1uvh6n, s4iia9gp,
+  // qjvbqgvs, u486ufop) cobram 657 / 937 e não podem voltar para cá.
+  criancas: "https://pay.hotmart.com/D16391337C?off=qlsysith&bid=1796231899975",
+  iniciantes: "https://pay.hotmart.com/D16391337C?off=y65rnyvn",
+  classico: "https://pay.hotmart.com/D16391337C?off=b7ykig1m",
+  flamenco: "https://pay.hotmart.com/D16391337C?off=5wvjdf48",
+  professores: "https://pay.hotmart.com/D16391337C?off=ffvkj5xg",
 };
 
 export function checkoutDaPagina(pagina: PaginaVenda): string {
@@ -365,9 +360,41 @@ const BONUS_PROFESSORES: Bonus[] = [
 ];
 
 export function bonusDaPagina(pagina: PaginaVenda): Bonus[] {
-  if (pagina === "professores") return BONUS_PROFESSORES;
-  return [...BONUS_COMUNS_ESTUDANTES, BONUS_ESPECIFICO[pagina]];
+  const daCampanha = PROMOCAO_VIGENTE?.bonus?.[SKU_DA_PAGINA[pagina]];
+  const fixos =
+    pagina === "professores"
+      ? BONUS_PROFESSORES
+      : [...BONUS_COMUNS_ESTUDANTES, BONUS_ESPECIFICO[pagina]];
+  return daCampanha ? [...fixos, daCampanha] : fixos;
 }
+
+/**
+ * 12 meses do GuitPlay, plano Professor, dentro da Formação (decidido em
+ * 02/12/2026, na página desde 08/12/2026).
+ *
+ * É INCLUSÃO DO PACOTE, NÃO BÔNUS: vale mais que o teto de R$ 197 de um bônus,
+ * então não entra em BONUS_PROFESSORES nem em totalDosBonus — a página mostra
+ * o preço de quem assina ao lado, sem somar a nada (regra de âncora).
+ *
+ * O valor mostrado é o de R$ 27 por mês, o preço que o guitplay.com cobra
+ * HOJE de quem assina o plano Professor (`amigo-violao-app/apps/site/dados/
+ * planos.ts`, campo `centavos`). Decisão do Ricardo em 08/12/2026: o preço de
+ * tabela (R$ 59 / R$ 590, campo `depois`) fazia quem comparasse com o site do
+ * GuitPlay estranhar. Se o preço do app mudar, muda aqui também.
+ *
+ * O ACESSO NÃO É AUTOMÁTICO (08/12/2026): é gerado pela equipe depois da
+ * inscrição. A página diz isso no FAQ; mudar lá quando o webhook existir.
+ */
+export const GUITPLAY_NA_FORMACAO = {
+  plano: "Professor",
+  meses: 12,
+  mensal: 27,
+  url: "https://guitplay.com",
+} as const;
+
+/** O que custam os 12 meses para quem assina à parte (12 × R$ 27). */
+export const VALOR_GUITPLAY_NA_FORMACAO =
+  GUITPLAY_NA_FORMACAO.mensal * GUITPLAY_NA_FORMACAO.meses;
 
 /** Soma exibida no "e mais estes bônus". Idêntica em todas as páginas de estudante. */
 export function totalDosBonus(pagina: PaginaVenda): number {

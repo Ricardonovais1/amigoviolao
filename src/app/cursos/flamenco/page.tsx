@@ -215,7 +215,7 @@ const valueStackCoreItems = [
   "As 3 Trilhas completas — Clássico, Iniciantes e Infantil (14 cursos)",
   "Curso de Técnicas de Violão Flamenco: 8 módulos e 54 videoaulas, dentro da Trilha Clássico",
   "Leitura, teoria, técnica e repertório de violão solo na mesma trilha",
-  "Acesso por 2 anos, com app para celular, tablet e TV",
+  "Acesso vitalício, com app para celular, tablet e TV",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -374,7 +374,7 @@ export default function CursoDeFlamencoPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um quarto de uma mensalidade de aula particular."
+          eyebrow="Menos de um terço de uma mensalidade de aula particular."
           heading="Leve o seu violão a um outro nível com a técnica flamenca."
           ctaText="SIM! QUERO APRENDER VIOLÃO FLAMENCO"
           inclusions={null}

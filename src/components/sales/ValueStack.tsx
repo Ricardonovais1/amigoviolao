@@ -6,7 +6,7 @@ import Reveal from "../Reveal";
 // futura herdar número errado sem ninguém perceber.
 const defaultCoreItems = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico",
-  "Acesso por 2 anos",
+  "Acesso vitalício",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -26,6 +26,20 @@ type ValueStackProps = {
   /** Uma frase logo acima dos cards de bônus, dizendo o que eles resolvem. */
   bonusesIntro?: string;
   totalNote?: string;
+  /**
+   * Inclusões grandes demais para serem bônus (ex.: os 12 meses de GuitPlay
+   * na Formação). Aparecem em destaque logo abaixo da lista principal, cada
+   * uma com o preço de quem compra à parte — e NUNCA entram no totalNote.
+   */
+  highlights?: Highlight[];
+};
+
+type Highlight = {
+  tag: string;
+  label: string;
+  /** O preço de quem compra à parte, já formatado. Opcional. */
+  value?: string;
+  description?: string;
 };
 
 export default function ValueStack({
@@ -34,6 +48,7 @@ export default function ValueStack({
   bonuses = defaultBonuses,
   bonusesIntro,
   totalNote,
+  highlights = [],
 }: ValueStackProps) {
   // Sem Ambient: PricingCTA vem logo abaixo, no mesmo bg-cream e com o próprio
   // Ambient. Duas camadas recortadas na mesma fronteira deixam uma linha de
@@ -57,6 +72,38 @@ export default function ValueStack({
             ))}
           </ul>
         </Reveal>
+
+        {highlights.length > 0 && (
+          <div className="mt-8 space-y-4">
+            {highlights.map((item, i) => (
+              <Reveal key={item.label} delay={60 + i * 60}>
+                <div className="rounded-2xl bg-white p-5 text-left shadow-soft ring-2 ring-teal">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p className="font-bold text-charcoal">
+                      <span className="mr-2 rounded-md bg-teal-text px-2 py-0.5 text-xs font-extrabold uppercase text-white">
+                        {item.tag}
+                      </span>
+                      {item.label}
+                    </p>
+                    {item.value && (
+                      <p className="text-sm">
+                        <span className="text-red-500/80 line-through">
+                          {item.value}
+                        </span>{" "}
+                        <span className="font-bold text-green-600">incluso</span>
+                      </p>
+                    )}
+                  </div>
+                  {item.description && (
+                    <p className="mt-2 text-sm text-foreground/70">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         {bonuses.length > 0 && (
           <Reveal delay={80}>

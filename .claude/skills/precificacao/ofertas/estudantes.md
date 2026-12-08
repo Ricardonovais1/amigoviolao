@@ -22,7 +22,7 @@ página de Crianças recebe também as trilhas de Iniciantes e Clássico.
 A âncora é 987 e não um número redondo em 997 porque a diferença para o preço à
 vista precisa fechar em R$ 330 — a economia anunciada na página.
 
-Parcela pela fórmula da tabela: `657 × 1,2411 ÷ 12 = 67,95`.
+Parcela pela fórmula da tabela: `657 × 1,24107 ÷ 12 = 67,95`.
 
 **O preço é idêntico nas três páginas.** Preço divergente entre portas do mesmo
 SKU não é posicionamento, é bug — e o comprador que abre duas abas percebe.
@@ -57,7 +57,7 @@ aparecem.
 | **Iniciantes** | Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular, Universos Pentatônica | 1.085 |
 | **Clássico** | Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo, Técnicas de violão flamenco | 1.335 |
 
-14 cursos. Mais: **2 anos de acesso**, materiais para baixar, suporte da
+14 cursos. Mais: **acesso vitalício** (desde 02/12/2026; antes 2 anos), materiais para baixar, suporte da
 comunidade e garantia de 30 dias.
 
 **Sem certificação.** O certificado de 45h existe só no SKU de Professores — é

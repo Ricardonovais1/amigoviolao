@@ -29,6 +29,15 @@ mais a formação (PROVIC, VEM) e a certificação de 45h.
 
 ## Preços
 
+> **Desde 02/12/2026: preço cheio, sem desconto e com acesso vitalício**
+> (decisão do Ricardo). Estudantes **R$ 987** (12x R$ 102,08), Professores
+> **R$ 1.497** (12x R$ 154,82). No código, âncora = à vista, então a página
+> não mostra preço riscado nem "Economize". Os checkouts são ofertas novas de
+> preço cheio no Hotmart, uma por página. A tabela abaixo é a arquitetura com
+> âncora, que vale de novo se voltar a haver desconto (as regras de piso e as
+> comparações, como "menos de um quarto da mensalidade", precisam ser
+> recalculadas sobre o preço vigente).
+
 | SKU | Âncora (riscado) | À vista | 12x | Desconto | Economia exibida |
 |---|---:|---:|---:|---:|---:|
 | **Estudantes** | 987 | **657** | 67,95 | 33,4% | 330 |
@@ -44,10 +53,10 @@ Upgrade Estudantes → Professores: **R$ 280** (a diferença dos preços à vist
 ### Parcelamento
 
 ```
-parcela = preco_a_vista × 1,2411 ÷ 12
+parcela = preco_a_vista × 1,24107 ÷ 12
 ```
 
-Fator 1,2411 ≈ 24,11% de juros — é o que o Hotmart pratica no 12x. Sempre
+Fator 1,24107 ≈ 24,1% de juros — é o que o Hotmart pratica no 12x. Sempre
 exibir as duas opções: "12x de R$ X ou R$ Y à vista". O valor exato quem
 calcula é a plataforma; o da tabela serve para a página.
 
@@ -174,6 +183,11 @@ não o invariante.
 |---|---|---:|---:|---|
 | Black November 2026 | até 30/11/2026 23h59 | 497 (12x 51,40) | 747 (12x 77,26) | 50% sobre a âncora (= 24% / 20% sob o à vista) |
 
+Bônus de campanha (`PROMOCAO.bonus` em `ofertas.ts`, some do site junto com o
+preço): Black November 2026, só Professores, **Mentoria ao vivo** em
+09/12/2026 às 20h, gravada para quem não puder ir, valor R$ 197, sem limite de
+vagas. Decidido em 18/11/2026 para dar gancho aos anúncios sem aumentar o
+desconto, porque 50% em cima de 50% passaria imagem de desespero.
 
 ## Base antiga
 

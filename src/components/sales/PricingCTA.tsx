@@ -7,7 +7,7 @@ import Contagem from "../Contagem";
 
 const defaultInclusions = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico",
-  "Acesso por 2 anos",
+  "Acesso vitalício",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -113,15 +113,19 @@ export default function PricingCTA({
           )}
           {/* Diferença calculada da própria âncora: não há como a economia
               anunciada divergir dos dois preços exibidos logo abaixo. */}
+          {/* Sem desconto (âncora = à vista) não há preço riscado nem economia:
+              riscar o próprio preço cobrado seria um desconto de mentira. */}
           {anchorPrice > cashPrice && (
-            <p className="mt-6 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-extrabold text-primary">
-              🔥 Economize {formatBRLInteiro(anchorPrice - cashPrice)} hoje
-            </p>
+            <>
+              <p className="mt-6 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-extrabold text-primary">
+                🔥 Economize {formatBRLInteiro(anchorPrice - cashPrice)} hoje
+              </p>
+              <p className="mt-3 text-2xl text-red-500/80 line-through">
+                {formatBRL(anchorPrice)}
+              </p>
+            </>
           )}
-          <p className="mt-3 text-2xl text-red-500/80 line-through">
-            {formatBRL(anchorPrice)}
-          </p>
-          <p className="text-primary">
+          <p className={anchorPrice > cashPrice ? "text-primary" : "mt-6 text-primary"}>
             <span className="text-2xl font-bold">{installments}x de </span>
             <span className="text-5xl font-extrabold">
               {formatBRL(installmentPrice)}

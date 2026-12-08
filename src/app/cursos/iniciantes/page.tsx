@@ -136,7 +136,7 @@ const audience = [
 const valueStackCoreItems = [
   "As 3 Trilhas completas — Iniciantes, Clássico e Infantil (14 cursos)",
   "Cifras facilitadas, Dicionário de Ritmos e repertório popular",
-  "Acesso por 2 anos, com app para celular, tablet e TV",
+  "Acesso vitalício, com app para celular, tablet e TV",
   "Suporte da comunidade Amigo Violão",
   "Garantia incondicional de 30 dias",
 ];
@@ -197,7 +197,7 @@ export default function CursoParaIniciantesPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um quarto de uma mensalidade de aula particular."
+          eyebrow="Menos de um terço de uma mensalidade de aula particular."
           heading="Comece hoje e tenha um caminho completo para evoluir no violão."
           ctaText="SIM! QUERO MUITO APRENDER VIOLÃO!"
           inclusions={null}

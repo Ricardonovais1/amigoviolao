@@ -1,5 +1,19 @@
 # Arquitetura de oferta — Formação de Professor Amigo Violão
 
+> **NA PÁGINA DESDE 08/12/2026** (pedido do Ricardo): a Formação inclui
+> **12 meses do GuitPlay, plano Professor**, mostrados a **R$ 27/mês = R$ 324**
+> (o preço que o guitplay.com cobra hoje; o de tabela, R$ 59/R$ 590, fazia quem
+> comparasse estranhar — decisão do Ricardo em 08/12; os valores antigos de
+> assinatura Guitplay citados neste arquivo foram superados). Acesso ao app
+> **gerado pela equipe depois da inscrição**, não automático. E a
+> **licença de uso de todo o material do Amigo Violão em PDF** com os próprios
+> alunos (pessoal; não inclui revender, publicar na internet nem repassar a
+> outros professores; os PDFs saem do Hotmart com proteção e os dados do
+> aluno, que é a licença). As duas coisas são **inclusão, não bônus**: ficam fora
+> de `totalDosBonus`. Constante: `GUITPLAY_NA_FORMACAO` em `src/lib/ofertas.ts`.
+> Seções: `GuitPlayIncluso` e `LicencaMateriais`. O calendário/contrato do app
+> NÃO aparece na seção do GuitPlay: o Calendário do Professor já é o bônus 1.
+
 SKU: **Professores** (turma própria no Hotmart Club).
 Página: `/cursos/professores`.
 
@@ -13,7 +27,7 @@ Página: `/cursos/professores`.
 | Desconto exibido | 37,4% |
 | Diferença para o SKU Estudantes | R$ 280 |
 
-Parcela pela fórmula da tabela: `937 × 1,2411 ÷ 12 = 96,91`.
+Parcela pela fórmula da tabela: `937 × 1,24107 ÷ 12 = 96,91`.
 
 ### Como sustentar a âncora de 1.497
 
@@ -69,7 +83,7 @@ apoio que a sustenta:
 - **Materiais para usar em aula**: atividades imprimíveis, PDFs e áudios para
   baixar. São **core** — é o material da metodologia, não um brinde separável.
 - **Comunidade de professores** + suporte por WhatsApp.
-- **Acesso por 2 anos.**
+- **Acesso vitalício** (desde 02/12/2026; antes 2 anos).
 
 O certificado é **core, não bônus**. Ele é a única coisa que o SKU Estudantes
 nunca entrega — é o que justifica os R$ 280 de diferença e o que impede o
