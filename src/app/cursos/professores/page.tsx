@@ -6,6 +6,7 @@ import PaginaProfessores, { courseJsonLd, faqJsonLd } from "@/components/sales/p
 // o que é desta rota pública: metadados e dados estruturados para o Google.
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cursos/professores" },
   title: "Curso PROVIC - Professor de Violão para Crianças - Amigo Violão",
   description:
     "Seja um professor de violão mais reconhecido e valorize suas aulas, reduzindo a desmotivação e desistências. Curso PROVIC com o professor Ricardo Novais.",

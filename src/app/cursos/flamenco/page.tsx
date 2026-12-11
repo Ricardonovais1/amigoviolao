@@ -42,6 +42,7 @@ const descricao =
   "Rasgueos, golpes, alzapúa, trêmolo, picado e os palos flamencos, do básico ao avançado. Curso de técnicas de violão flamenco com o professor Cleber Assumpção.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cursos/flamenco" },
   title: "Curso de Técnicas de Violão Flamenco - Amigo Violão",
   description: descricao,
 };

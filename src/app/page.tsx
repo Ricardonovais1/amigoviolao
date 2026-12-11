@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import AudienceStrip from "@/components/AudienceStrip";
@@ -8,6 +9,12 @@ import VideoTestimonials from "@/components/VideoTestimonials";
 import Courses from "@/components/Courses";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
+
+// Title e description vêm do layout raiz; aqui só a canonical, para que
+// "/?utm_source=..." não conte como outra página.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

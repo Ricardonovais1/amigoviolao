@@ -3,6 +3,7 @@ import Link from "next/link";
 import LegalLayout from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/termos-de-servicos" },
   title: "Termos de Serviço - Amigo Violão",
   description:
     "Condições de uso do site e dos cursos online do Amigo Violão: cadastro, acesso, pagamento, propriedade intelectual e responsabilidades.",

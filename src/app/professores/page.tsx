@@ -5,6 +5,7 @@ import ProfessorCard from "@/components/professores/ProfessorCard";
 import { getAllProfessores, toProfessorCardData } from "@/lib/professores";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/professores" },
   title: "Professores - Amigo Violão",
   description:
     "Conheça os professores certificados na metodologia Amigo Violão, de norte a sul do Brasil.",

@@ -11,6 +11,7 @@ import {
   getPostsByCategory,
   categoryLabel,
 } from "@/lib/blog";
+import { categoryPath } from "@/lib/routes";
 
 export function generateStaticParams() {
   return getAllCategories().map((cat) => ({ slug: cat.slug }));
@@ -28,6 +29,7 @@ export async function generateMetadata({
   return {
     title: `${name} - Blog Amigo Violão`,
     description: `Artigos sobre ${name} no blog do Amigo Violão.`,
+    alternates: { canonical: categoryPath(slug) },
   };
 }
 

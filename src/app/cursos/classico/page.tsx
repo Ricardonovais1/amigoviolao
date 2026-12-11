@@ -38,6 +38,7 @@ const preco = precoDaPagina("classico");
 const bonus = bonusDaPagina("classico");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cursos/classico" },
   title: "Curso de Violão Clássico - Amigo Violão",
   description:
     "Saiba tocar suas primeiras peças de violão solo, aprenda a ler partituras de forma interativa. Curso de violão clássico com o professor Ricardo Novais.",

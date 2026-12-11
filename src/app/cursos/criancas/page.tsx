@@ -6,6 +6,7 @@ import PaginaCriancas, { faqs, preco } from "@/components/sales/paginas/PaginaCr
 // desta rota pública: metadados e dados estruturados para o Google.
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cursos/criancas" },
   title: "Curso de Violão para Crianças - Amigo Violão",
   description:
     "Desperte o talento musical de seu filho com o violão. O melhor curso de violão para crianças do Brasil, com o professor Ricardo Novais.",

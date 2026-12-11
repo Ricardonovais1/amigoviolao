@@ -5,6 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import { whatsappUrl } from "@/lib/links";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contato" },
   title: "Contato - Amigo Violão",
   description:
     "Fale com o Amigo Violão por WhatsApp, e-mail ou pelo formulário de contato.",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalLayout from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/politicas-de-cancelamento" },
   title: "Política de Cancelamento - Amigo Violão",
   description:
     "Garantia incondicional de 30 dias nos cursos do Amigo Violão: como solicitar o cancelamento e o reembolso da sua compra.",

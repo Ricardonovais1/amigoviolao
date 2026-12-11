@@ -36,6 +36,7 @@ const preco = precoDaPagina("iniciantes");
 const bonus = bonusDaPagina("iniciantes");
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cursos/iniciantes" },
   title: "Curso de Violão para Iniciantes - Amigo Violão",
   description:
     "Toque violão passando por pequenos degraus bem testados e dimensionados. Curso para iniciantes com o professor Ricardo Novais.",

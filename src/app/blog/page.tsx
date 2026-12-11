@@ -7,6 +7,7 @@ import BlogExplorer from "@/components/blog/BlogExplorer";
 import { getAllPosts, toPostCardData } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog - Amigo Violão",
   description:
     "Dicas, métodos e reflexões sobre ensinar e aprender violão com leveza e alegria.",

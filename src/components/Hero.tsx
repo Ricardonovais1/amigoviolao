@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Ambient from "./Ambient";
 import Reveal from "./Reveal";
 
@@ -52,8 +53,9 @@ export default function Hero() {
 
         <Reveal variant="blur" duration={800} delay={60}>
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-primary sm:text-5xl md:text-6xl">
-            Ensine ou aprenda violão com{" "}
-            <span className="text-gradient">leveza e alegria</span>
+            {/* Numa linha só: com {" "} o React solta o espaço num nó à parte
+                (com<!-- --> <span>), e leitor automático pode colar as palavras. */}
+            Ensine ou aprenda violão com <span className="text-gradient">leveza e alegria</span>
           </h1>
         </Reveal>
 
@@ -78,12 +80,12 @@ export default function Hero() {
             >
               Conhecer os Cursos
             </a>
-            <a
-              href="#sobre"
+            <Link
+              href="/contato"
               className={`${buttonBase} border border-white/25 bg-white/10 text-white hoverable:border-white/60 hoverable:bg-white/[0.18]`}
             >
               Entrar em Contato
-            </a>
+            </Link>
           </div>
         </Reveal>
       </div>
