@@ -138,7 +138,7 @@ const valueStackCoreItems = [
   "As 3 Trilhas completas — Iniciantes, Clássico e Infantil (14 cursos)",
   "Cifras facilitadas, Dicionário de Ritmos e repertório popular",
   "Acesso vitalício, com app para celular, tablet e TV",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 
@@ -161,7 +161,7 @@ export default function CursoParaIniciantesPage() {
       />
       <Header studentCtas={false} />
       <main className="flex-1 zoom-images">
-        <PromoBanner text="⭐ Mais de 10 mil alunos • 🎸 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia" />
+        <PromoBanner text="⭐ Mais de 1.600 alunos • 🎸 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia" />
         <IniciantesHero />
         <FeatureBadges badges={badges} />
         <SalesWhyLearn features={whyLearnFeatures} />
@@ -198,7 +198,7 @@ export default function CursoParaIniciantesPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um terço de uma mensalidade de aula particular."
+          eyebrow="Um único pagamento e acesso vitalício aos 14 cursos."
           heading="Comece hoje e tenha um caminho completo para evoluir no violão."
           ctaText="SIM! QUERO MUITO APRENDER VIOLÃO!"
           inclusions={null}
@@ -209,7 +209,7 @@ export default function CursoParaIniciantesPage() {
           cashPrice={preco.aVista}
           campanha={preco.campanha}
         />
-        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso dentro da própria plataforma e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
+        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso pela Hotmart e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
         <Faq faqs={iniciantesFaqs} />
         <FinalCTA
           heading="Você está a um passo de tocar suas primeiras músicas"

@@ -119,7 +119,7 @@ const valueStackCoreItems = [
   "Atividades imprimíveis, PDFs e áudios para usar nas suas aulas",
   "Licença de uso de todo o material do Amigo Violão em PDF com os seus alunos",
   "Comunidade de professores Amigo Violão e suporte por WhatsApp",
-  "Garantia de 30 dias",
+  "Garantia incondicional de 30 dias",
 ];
 
 // Os 12 meses de GuitPlay e a licença dos PDFs são INCLUSÃO, não bônus: o app
@@ -157,12 +157,12 @@ export const faqs = [
   {
     question: "Qual a diferença entre esta formação e o curso para estudantes?",
     answer:
-      "A turma de Estudantes traz as 3 Trilhas — Infantil, Iniciantes e Clássico — para quem quer aprender a tocar. A Formação de Professor traz tudo isso mais o método PROVIC, o VEM, o módulo de organização e condução das aulas, os bônus de carreira e a certificação de 45 horas. Quem já é aluno pode fazer o upgrade pagando só a diferença.",
+      "A turma de Estudantes traz as 3 Trilhas — Infantil, Iniciantes e Clássico — para quem quer aprender a tocar. A Formação de Professor traz tudo isso mais o método PROVIC, o VEM, o módulo de organização e condução das aulas, os bônus de carreira e a certificação de 45 horas. Quem já é aluno pode fazer o upgrade pelo WhatsApp, pagando só a diferença.",
   },
   {
     question: "Como é o acesso ao curso?",
     answer:
-      "Você terá acesso a aulas dentro da plataforma do Amigo Violão, com login e senha, que serão enviados a você após sua inscrição.",
+      "As aulas ficam na plataforma da Hotmart. Logo após a confirmação do pagamento você recebe o acesso no e-mail usado na compra e pode assistir pelo navegador ou pelo app da Hotmart.",
   },
   {
     question: "Este método funciona para aulas em grupo também?",
@@ -182,7 +182,7 @@ export const faqs = [
   {
     question: "Onde esse Método já foi aplicado? Realmente funciona?",
     answer:
-      "O Método do PROVIC já foi aplicado por mais de 850 professores no Brasil, possuindo um alto índice de aprovação. Foi desenvolvido em aulas com centenas de alunos e reunido de forma organizada e inteligível neste curso.",
+      "Mais de 830 professores já fizeram o PROVIC pela Hotmart, de norte a sul do Brasil, com um alto índice de aprovação. Foi desenvolvido em aulas com centenas de alunos e reunido de forma organizada e inteligível neste curso.",
   },
   {
     question: "É preciso saber ler partituras?",
@@ -252,12 +252,12 @@ export const faqs = [
   {
     question: "Como funciona a garantia?",
     answer:
-      "A garantia é condicional. Se você não gostar da qualidade do produto seu dinheiro será devolvido até 30 dias.",
+      "A garantia é incondicional: você tem 30 dias a partir da compra para pedir o reembolso integral, sem precisar justificar. O pedido é feito na própria Hotmart, na área de compras da sua conta, com o e-mail usado no pagamento. Se precisar de ajuda, é só escrever para falarcom@amigoviolao.com.",
   },
   {
     question: "Tem aplicativo para assistir às aulas?",
     answer:
-      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas e assistir sem internet.",
+      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas dentro do app e assistir sem internet (o download fica só no aplicativo).",
   },
   {
     question: "É possível assistir pela TV?",
@@ -421,7 +421,7 @@ export default function PaginaProfessores({
           sectionId="comprar"
         />
 
-        <Guarantee text="Você tem 30 dias de garantia. Faça o curso, comece a aplicar a metodologia nas suas aulas e, se não gostar da qualidade do conteúdo, é só solicitar o reembolso dentro da plataforma dentro desse prazo que devolvemos o valor investido." />
+        <Guarantee text="Você tem 30 dias de garantia incondicional. Faça o curso e comece a aplicar a metodologia nas suas aulas; se por qualquer motivo achar que não é para você, peça o reembolso pela Hotmart dentro desse prazo e devolvemos 100% do valor investido, sem perguntas." />
 
         <Faq faqs={faqs} />
 
@@ -430,7 +430,7 @@ export default function PaginaProfessores({
           subtext="Comece hoje com a metodologia PROVIC. Você tem 30 dias de garantia para colocar tudo em prática com os seus alunos."
           ctaText="QUERO SER UM PROFESSOR AMIGO VIOLÃO"
           checkoutUrl={checkout}
-          guaranteeNote="Garantia de 30 dias · Compra segura via Hotmart"
+          guaranteeNote="Garantia incondicional de 30 dias · Compra segura via Hotmart"
         />
       </main>
       <Footer />

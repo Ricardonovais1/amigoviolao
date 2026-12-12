@@ -14,7 +14,7 @@ const features = [
   },
   {
     icon: "💬",
-    title: "Mentoria Para Tirar Dúvidas",
+    title: "Suporte Para Tirar Dúvidas",
     description: "Suporte direto por WhatsApp e Grupo de Alunos",
   },
   {

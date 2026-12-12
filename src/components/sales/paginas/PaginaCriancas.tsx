@@ -42,7 +42,7 @@ const coreItems = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico (14 cursos)",
   "Jogos musicais interativos para manter a criança motivada",
   "Acesso vitalício, com app para celular, tablet e TV",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 
@@ -92,7 +92,7 @@ export default function PaginaCriancas({
       <Header studentCtas={false} />
       <main className="flex-1 zoom-images">
         {topo}
-        <PromoBanner text="⭐ Mais de 10 mil alunos • 🎸 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia" />
+        <PromoBanner text="⭐ Mais de 1.600 alunos • 🎸 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia" />
         <SalesHero />
         <FeatureBadges />
         <SalesWhyLearn />
@@ -124,7 +124,7 @@ export default function PaginaCriancas({
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um terço de uma mensalidade de aula particular."
+          eyebrow="Um único pagamento e acesso vitalício aos 14 cursos."
           heading="Seu filho aprende hoje. A família inteira colhe os frutos amanhã."
           inclusions={null}
           checkoutUrl={checkout}

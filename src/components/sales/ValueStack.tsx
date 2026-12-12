@@ -7,7 +7,7 @@ import Reveal from "../Reveal";
 const defaultCoreItems = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico",
   "Acesso vitalício",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 

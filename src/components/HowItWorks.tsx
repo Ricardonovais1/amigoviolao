@@ -43,7 +43,7 @@ const tabs: Tab[] = [
     label: "Para iniciantes",
     items: [
       {
-        title: "Curso MOVI",
+        title: "Violão para Iniciantes",
         text: "Toque desde músicas simples com apenas um dedo até canções completas com acordes.",
       },
       {
@@ -70,7 +70,7 @@ const tabs: Tab[] = [
       },
       {
         title: "Harmonia e Improvisação",
-        text: "Domine harmonia funcional, escalas e arpejos para tocar com liberdade.",
+        text: "Nos cursos Tópicos de violão popular e Universos Pentatônica: harmonia, escalas e improviso para tocar com liberdade.",
       },
     ],
     cta: { label: "Dominar Minha Técnica de violão", href: "/cursos/classico" },
@@ -170,13 +170,13 @@ export default function HowItWorks() {
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-dark">
-            Um acesso, quatro caminhos
+            Três trilhas e a formação de professores
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Como funciona?
           </h2>
           <p className="mt-3 text-lg font-medium text-white/90">
-            Um único acesso que inclui tudo isso:
+            O acesso de estudante inclui as três trilhas. A Formação de Professores inclui tudo isso e o método de ensino:
           </p>
         </Reveal>
 

@@ -217,7 +217,7 @@ const valueStackCoreItems = [
   "Curso de Técnicas de Violão Flamenco: 8 módulos e 54 videoaulas, dentro da Trilha Clássico",
   "Leitura, teoria, técnica e repertório de violão solo na mesma trilha",
   "Acesso vitalício, com app para celular, tablet e TV",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 
@@ -375,7 +375,7 @@ export default function CursoDeFlamencoPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um terço de uma mensalidade de aula particular."
+          eyebrow="Um único pagamento e acesso vitalício aos 14 cursos."
           heading="Leve o seu violão a um outro nível com a técnica flamenca."
           ctaText="SIM! QUERO APRENDER VIOLÃO FLAMENCO"
           inclusions={null}
@@ -386,7 +386,7 @@ export default function CursoDeFlamencoPage() {
           cashPrice={preco.aVista}
           campanha={preco.campanha}
         />
-        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso dentro da própria plataforma e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
+        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso pela Hotmart e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
         <Faq faqs={flamencoFaqs} />
         <FinalCTA
           heading="Você está a um passo de dominar as técnicas do violão flamenco"

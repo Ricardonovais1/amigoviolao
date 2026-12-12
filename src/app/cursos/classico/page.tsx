@@ -125,7 +125,7 @@ const valueStackCoreItems = [
   "Mais de 100 videoaulas de leitura, teoria, técnica e repertório",
   "20 quizzes interativos de teoria e leitura",
   "Acesso vitalício, com app para celular, tablet e TV",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 
@@ -233,7 +233,7 @@ export default function CursoDeClassicoPage() {
           )} que você leva sem pagar nada a mais.`}
         />
         <PricingCTA
-          eyebrow="Menos de um terço de uma mensalidade de aula particular."
+          eyebrow="Um único pagamento e acesso vitalício aos 14 cursos."
           heading="Construa uma formação sólida no violão clássico."
           ctaText="SIM! QUERO TOCAR VIOLÃO CLÁSSICO"
           inclusions={null}
@@ -244,7 +244,7 @@ export default function CursoDeClassicoPage() {
           cashPrice={preco.aVista}
           campanha={preco.campanha}
         />
-        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso dentro da própria plataforma e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
+        <Guarantee text="Experimente o curso por 30 dias. Se você não gostar por qualquer motivo, é só pedir o reembolso pela Hotmart e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso." />
         <Faq faqs={classicoFaqs} />
         <FinalCTA
           heading="Você está a um passo de tocar suas primeiras peças de violão solo"

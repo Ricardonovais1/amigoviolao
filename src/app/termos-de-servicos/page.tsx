@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermosDeServicosPage() {
   return (
-    <LegalLayout title="Termos de Serviço" updatedAt="8 de julho de 2026">
+    <LegalLayout title="Termos de Serviço" updatedAt="11 de dezembro de 2026">
       <p>
         Estes Termos de Serviço regulam o uso do site{" "}
         <a href="https://amigoviolao.com">amigoviolao.com</a> e a contratação
@@ -34,8 +34,8 @@ export default function TermosDeServicosPage() {
       <h2>2. Serviços oferecidos</h2>
       <p>
         Oferecemos cursos de violão em formato de videoaulas e materiais
-        complementares, acessados por uma área de membros mediante login e
-        senha. Os cursos têm caráter educacional e não garantem resultados
+        complementares, acessados pela plataforma da <strong>Hotmart</strong>{" "}
+        com o e-mail usado na compra. Os cursos têm caráter educacional e não garantem resultados
         específicos, que dependem também da dedicação e da prática de cada
         aluno.
       </p>
@@ -43,8 +43,8 @@ export default function TermosDeServicosPage() {
       <h2>3. Cadastro e conta de acesso</h2>
       <ul>
         <li>
-          Para acessar os cursos, você recebe um login e senha pessoais e
-          intransferíveis, enviados após a confirmação da compra;
+          O acesso aos cursos é pessoal e intransferível, feito na Hotmart com o
+          e-mail usado na compra e liberado após a confirmação do pagamento;
         </li>
         <li>
           Você é responsável por manter a confidencialidade dos seus dados de
@@ -67,15 +67,16 @@ export default function TermosDeServicosPage() {
           conforme as condições informadas na página de venda;
         </li>
         <li>
-          Salvo indicação diferente na oferta, o acesso à plataforma é
-          concedido pelo período de 2 (dois) anos a partir da compra.
+          O acesso aos cursos é vitalício: não expira enquanto o curso
+          estiver disponível na plataforma.
         </li>
       </ul>
 
       <h2>5. Garantia e cancelamento</h2>
       <p>
         Oferecemos uma garantia incondicional de 30 (trinta) dias. Dentro desse
-        prazo, você pode solicitar o cancelamento e o reembolso integral. As
+        prazo, você pode solicitar o cancelamento e o reembolso integral pela
+        própria Hotmart. As
         regras completas estão descritas na nossa{" "}
         <Link href="/politicas-de-cancelamento">Política de Cancelamento</Link>.
       </p>
@@ -89,13 +90,26 @@ export default function TermosDeServicosPage() {
         pessoal, limitada e intransferível de uso do conteúdo, exclusivamente
         para fins de aprendizado próprio.
       </p>
+      <p>
+        <strong>Exceção da Formação de Professores:</strong> quem compra a
+        Formação de Professores recebe também uma licença pessoal para usar o
+        material do Amigo Violão em PDF com os próprios alunos — imprimir,
+        entregar e enviar a eles e às suas famílias, em aulas particulares, em
+        grupo, online ou na escola onde trabalha. Essa licença não inclui
+        revender o material, publicá-lo na internet nem repassá-lo a outros
+        professores.
+      </p>
       <p>É expressamente proibido:</p>
       <ul>
         <li>
           Copiar, reproduzir, distribuir, vender, publicar ou compartilhar o
           conteúdo, no todo ou em parte;
         </li>
-        <li>Gravar, baixar ou retransmitir as aulas por qualquer meio;</li>
+        <li>
+          Gravar ou retransmitir as aulas por qualquer meio, ou baixá-las fora
+          do aplicativo da Hotmart (o download para assistir sem internet é
+          permitido dentro do app);
+        </li>
         <li>
           Disponibilizar o acesso a terceiros ou utilizar o conteúdo para
           ministrar cursos próprios sem autorização por escrito.

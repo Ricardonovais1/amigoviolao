@@ -9,7 +9,7 @@ import Reveal from "../Reveal";
 
 const defaultBadges = [
   "Super gradual e acessível",
-  "A partir de 5 anos de idade",
+  "Para crianças de 5 a 12 anos",
   "Aprendizado completo",
 ];
 

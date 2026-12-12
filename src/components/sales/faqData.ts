@@ -4,12 +4,12 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "Funciona mesmo?",
     answer:
-      "Mais de 10 mil alunos já passaram pela metodologia Amigo Violão, e o canal do Amigo Violão no YouTube tem mais de 80 mil inscritos acompanhando esse trabalho. O método não veio da teoria: foi desenvolvido em anos de aula com centenas de crianças e ajustado até funcionar com quem ainda não tem paciência para apostila. E se mesmo assim não funcionar para o seu filho, você tem 30 dias para pedir o reembolso integral.",
+      "Mais de 1.600 alunos já compraram os cursos do Amigo Violão, e o canal do Amigo Violão no YouTube passa de 80 mil inscritos (dezembro de 2026). O método não veio da teoria: foi desenvolvido em anos de aula com centenas de crianças e ajustado até funcionar com quem ainda não tem paciência para apostila. E se mesmo assim não funcionar para o seu filho, você tem 30 dias para pedir o reembolso integral.",
   },
   {
     question: "Este curso funciona para quais idades?",
     answer:
-      "A partir de 5 anos até adultos. O acesso inclui as três trilhas — Infantil, Iniciantes e Clássico — então há conteúdo para a criança e para o adulto que quiser aprender junto, sem pagar nada a mais.",
+      "O curso Violão para Crianças foi feito para crianças de 5 a 12 anos. E o acesso inclui as três trilhas — Infantil, Iniciantes e Clássico —, então a partir dos 13 anos, e também o adulto que quiser aprender junto, segue pela Trilha Iniciantes, sem pagar nada a mais.",
   },
   {
     question: "As aulas são gravadas ou ao vivo?",
@@ -24,7 +24,7 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "O curso dá certificado?",
     answer:
-      "Não. A certificação de 45 horas existe na Formação de Professor, que é voltada para quem vai dar aulas e inclui o método PROVIC e o VEM além destas três trilhas. Se você quiser a certificação depois, faz o upgrade pagando só a diferença entre os dois.",
+      "Não. A certificação de 45 horas existe na Formação de Professor, que é voltada para quem vai dar aulas e inclui o método PROVIC e o VEM além destas três trilhas. Se você quiser a certificação depois, faz o upgrade pelo WhatsApp, pagando só a diferença entre os dois.",
   },
   {
     question: "Aqui em casa ninguém sabe nada. Funciona para nós?",
@@ -45,7 +45,7 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "E a garantia como funciona?",
     answer:
-      "Você tem direito a 30 dias de garantia após o pagamento. Acreditamos realmente que este é o melhor curso de violão online que você pode ter acesso. Não apenas o método é o melhor, como a forma de ensinar também não deixa por menos.",
+      "A garantia é incondicional: você tem 30 dias a partir da compra para pedir o reembolso integral, sem precisar justificar. O pedido é feito na própria Hotmart, na área de compras da sua conta, com o e-mail usado no pagamento. Se precisar de ajuda, é só escrever para falarcom@amigoviolao.com.",
   },
   {
     question: "Quanto tempo terei acesso ao curso?",
@@ -54,7 +54,7 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "Tem aplicativo para assistir às aulas?",
     answer:
-      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas e assistir sem internet.",
+      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas dentro do app e assistir sem internet (o download fica só no aplicativo).",
   },
   {
     question: "É possível assistir pela TV?",
@@ -67,7 +67,7 @@ export const iniciantesFaqs: FaqItem[] = [
   {
     question: "Funciona mesmo?",
     answer:
-      "Mais de 10 mil alunos já aprenderam com a metodologia Amigo Violão, e o canal do Amigo Violão no YouTube tem mais de 80 mil inscritos acompanhando as aulas. O que muda aqui é a ordem das coisas: em vez de começar pelos acordes — onde a maior parte das pessoas trava e desiste — você passa antes por degraus que preparam a mão, o ouvido e a leitura. E você tem 30 dias de garantia para testar sem risco nenhum.",
+      "Mais de 1.600 alunos já compraram os cursos do Amigo Violão, e o canal do Amigo Violão no YouTube passa de 80 mil inscritos (dezembro de 2026). O que muda aqui é a ordem das coisas: em vez de começar pelos acordes — onde a maior parte das pessoas trava e desiste — você passa antes por degraus que preparam a mão, o ouvido e a leitura. E você tem 30 dias de garantia para testar sem risco nenhum.",
   },
   {
     question: "Como saber se este curso é para meu nível?",
@@ -82,17 +82,17 @@ export const iniciantesFaqs: FaqItem[] = [
   {
     question: "O curso dá certificado?",
     answer:
-      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pagando só a diferença entre os dois.",
+      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pelo WhatsApp, pagando só a diferença entre os dois.",
   },
   {
     question: "Como é o acesso ao curso?",
     answer:
-      "Você terá acesso a aulas dentro da plataforma do Amigo Violão, com login e senha, que serão enviados a você após sua inscrição.",
+      "As aulas ficam na plataforma da Hotmart. Logo após a confirmação do pagamento você recebe o acesso no e-mail usado na compra e pode assistir pelo navegador ou pelo app da Hotmart.",
   },
   {
     question: "O que diferencia este curso de outros cursos de violão?",
     answer:
-      "1 – Metodologia que funciona inclusive para crianças e alunos com mais dificuldades, usando recursos que preparam a musculatura, o entendimento musical e a coordenação motora, antes de chegar ao que outros métodos consideram “fácil”, que são os acordes e batidas. 2 – Sistema de ensino, que possui mentorias para que os alunos recebam feedback personalizado e nunca fiquem travados pelo fato do curso ser online. 3 – Cursos diferentes na plataforma para públicos diferentes. Crianças aprendem de um jeito diferente de adultos. E os objetivos de cada um são diferentes.",
+      "1 – Metodologia que funciona inclusive para crianças e alunos com mais dificuldades, usando recursos que preparam a musculatura, o entendimento musical e a coordenação motora, antes de chegar ao que outros métodos consideram “fácil”, que são os acordes e batidas. 2 – Suporte de verdade: a comunidade de alunos e o WhatsApp para tirar dúvidas, para ninguém ficar travado pelo fato do curso ser online. 3 – Cursos diferentes na plataforma para públicos diferentes. Crianças aprendem de um jeito diferente de adultos. E os objetivos de cada um são diferentes.",
   },
   {
     question: "Este curso me levará a um nível avançado?",
@@ -106,12 +106,12 @@ export const iniciantesFaqs: FaqItem[] = [
   {
     question: "E a garantia como funciona?",
     answer:
-      "Você tem direito a 30 dias de garantia após o pagamento. Acreditamos realmente que este é o melhor curso de violão online que você pode ter acesso. Não apenas o método é o melhor, como a forma de ensinar também não deixa por menos.",
+      "A garantia é incondicional: você tem 30 dias a partir da compra para pedir o reembolso integral, sem precisar justificar. O pedido é feito na própria Hotmart, na área de compras da sua conta, com o e-mail usado no pagamento. Se precisar de ajuda, é só escrever para falarcom@amigoviolao.com.",
   },
   {
     question: "Tem aplicativo para assistir às aulas?",
     answer:
-      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas e assistir sem internet.",
+      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas dentro do app e assistir sem internet (o download fica só no aplicativo).",
   },
   {
     question: "É possível assistir pela TV?",
@@ -124,7 +124,7 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "Funciona mesmo?",
     answer:
-      "Mais de 10 mil alunos já passaram pela metodologia Amigo Violão, e o canal do Amigo Violão no YouTube tem mais de 80 mil inscritos acompanhando esse trabalho. No violão clássico o resultado vem de tratar leitura, teoria, técnica e repertório como um percurso único, em vez de conteúdos soltos — que é exatamente onde a maioria empaca. E você tem 30 dias de garantia para conferir por conta própria.",
+      "Mais de 1.600 alunos já compraram os cursos do Amigo Violão, e o canal do Amigo Violão no YouTube passa de 80 mil inscritos (dezembro de 2026). No violão clássico o resultado vem de tratar leitura, teoria, técnica e repertório como um percurso único, em vez de conteúdos soltos — que é exatamente onde a maioria empaca. E você tem 30 dias de garantia para conferir por conta própria.",
   },
   {
     question: "Este curso também funciona para quem é totalmente iniciante?",
@@ -139,17 +139,17 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "O curso dá certificado?",
     answer:
-      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pagando só a diferença entre os dois.",
+      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pelo WhatsApp, pagando só a diferença entre os dois.",
   },
   {
     question: "Como é o acesso ao curso?",
     answer:
-      "Você terá acesso a aulas dentro da plataforma do Amigo Violão, com login e senha, que serão enviados a você após sua inscrição.",
+      "As aulas ficam na plataforma da Hotmart. Logo após a confirmação do pagamento você recebe o acesso no e-mail usado na compra e pode assistir pelo navegador ou pelo app da Hotmart.",
   },
   {
     question: "O que diferencia este curso de outros cursos de violão?",
     answer:
-      "1 – Metodologia que funciona inclusive para crianças e alunos com mais dificuldades, usando recursos que preparam a musculatura, o entendimento musical e a coordenação motora, antes de chegar ao que outros métodos consideram “fácil”, que são os acordes e batidas. 2 – Sistema de ensino, que possui mentorias para que os alunos recebam feedback personalizado e nunca fiquem travados pelo fato do curso ser online. 3 – Cursos diferentes na plataforma para públicos diferentes. Crianças aprendem de um jeito diferente de adultos. E os objetivos de cada um são diferentes.",
+      "1 – Metodologia que funciona inclusive para crianças e alunos com mais dificuldades, usando recursos que preparam a musculatura, o entendimento musical e a coordenação motora, antes de chegar ao que outros métodos consideram “fácil”, que são os acordes e batidas. 2 – Suporte de verdade: a comunidade de alunos e o WhatsApp para tirar dúvidas, para ninguém ficar travado pelo fato do curso ser online. 3 – Cursos diferentes na plataforma para públicos diferentes. Crianças aprendem de um jeito diferente de adultos. E os objetivos de cada um são diferentes.",
   },
   {
     question: "Este curso funciona para quem quer fazer curso superior de música?",
@@ -163,7 +163,7 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "E a garantia como funciona?",
     answer:
-      "Você tem direito a 30 dias de garantia após o pagamento. Acreditamos realmente que este é o melhor curso de violão online que você pode ter acesso. Não apenas o método é o melhor, como a forma de ensinar também não deixa por menos. Aulas gravadas e suporte direto com o professor pelo Zoom. Não tem como dar errado. Por isso acreditamos muito neste curso e sabemos que você não precisará usar a garantia. Mas se quiser, claro, devolveremos seu dinheiro.",
+      "A garantia é incondicional: você tem 30 dias a partir da compra para pedir o reembolso integral, sem precisar justificar. O pedido é feito na própria Hotmart, na área de compras da sua conta, com o e-mail usado no pagamento. Se precisar de ajuda, é só escrever para falarcom@amigoviolao.com.",
   },
   {
     question: "Quais conhecimentos prévios preciso ter?",
@@ -173,7 +173,7 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "O curso é muito longo? São quantos módulos e aulas?",
     answer:
-      "O programa de violão clássico possui 4 cursos: Leitura (17 módulos com aprox. 50 vídeo aulas), Teoria (4 módulos com aprox. 20 vídeo aulas), Técnica (5 módulos, com aprox. 15 vídeo aulas) e Repertório (6 módulos com aprox. 15 vídeo aulas).",
+      "O programa de violão clássico possui 4 cursos: Leitura (17 módulos com aprox. 50 vídeo aulas), Teoria (4 módulos com aprox. 20 vídeo aulas), Técnica (5 módulos, com aprox. 15 vídeo aulas) e Repertório (6 módulos com aprox. 15 vídeo aulas). Além deles, a trilha traz como extra o curso de Técnicas de violão flamenco, do professor Cleber Assumpção.",
   },
   {
     question: "Quantas horas de estudo precisa por dia para ter resultados?",
@@ -183,12 +183,12 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "Como é o suporte do INVIC?",
     answer:
-      "Você terá acesso ao grupo secreto de alunos Amigo Violão onde terá interação com alunos e o professor. E poderá enviar vídeos para obter feedback por e-mail ou pelo grupo. Poderá também optar por mentorias pelo Zoom, após se inscrever.",
+      "Você entra na comunidade de alunos Amigo Violão, onde conversa com outros alunos e com o professor, e tem o WhatsApp para tirar as suas dúvidas.",
   },
   {
     question: "Tem aplicativo para assistir às aulas?",
     answer:
-      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas e assistir sem internet.",
+      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas dentro do app e assistir sem internet (o download fica só no aplicativo).",
   },
   {
     question: "É possível assistir pela TV?",
@@ -201,7 +201,7 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "Funciona mesmo?",
     answer:
-      "Mais de 10 mil alunos já passaram pela metodologia Amigo Violão, e o canal do Amigo Violão no YouTube tem mais de 80 mil inscritos acompanhando esse trabalho. No flamenco o resultado vem de estudar cada técnica devagar e com precisão, sincronizando as duas mãos — é daí que sai a velocidade, e é assim que o professor Cleber Assumpção conduz o curso inteiro. E você tem 30 dias de garantia para conferir por conta própria.",
+      "Mais de 1.600 alunos já compraram os cursos do Amigo Violão, e o canal do Amigo Violão no YouTube passa de 80 mil inscritos (dezembro de 2026). No flamenco o resultado vem de estudar cada técnica devagar e com precisão, sincronizando as duas mãos — é daí que sai a velocidade, e é assim que o professor Cleber Assumpção conduz o curso inteiro. E você tem 30 dias de garantia para conferir por conta própria.",
   },
   {
     question: "Preciso já tocar violão para fazer este curso?",
@@ -266,7 +266,7 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "O curso dá certificado?",
     answer:
-      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pagando só a diferença entre os dois.",
+      "Não. A certificação de 45 horas existe na Formação de Professor, voltada para quem vai dar aulas e que inclui o método PROVIC e o VEM além destas três trilhas. Se quiser a certificação depois, faz o upgrade pelo WhatsApp, pagando só a diferença entre os dois.",
   },
   {
     question: "Quanto tempo leva para estudar todo o conteúdo?",
@@ -281,7 +281,7 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "Como é o acesso ao curso?",
     answer:
-      "Você terá acesso a aulas dentro da plataforma do Amigo Violão, com login e senha, que serão enviados a você após sua inscrição.",
+      "As aulas ficam na plataforma da Hotmart. Logo após a confirmação do pagamento você recebe o acesso no e-mail usado na compra e pode assistir pelo navegador ou pelo app da Hotmart.",
   },
   {
     question: "Por quanto tempo teremos acesso?",
@@ -290,12 +290,12 @@ export const flamencoFaqs: FaqItem[] = [
   {
     question: "E a garantia como funciona?",
     answer:
-      "Você tem direito a 30 dias de garantia após o pagamento. Se por qualquer motivo achar que o curso não é para você, é só pedir o reembolso dentro da própria plataforma e devolvemos 100% do valor.",
+      "A garantia é incondicional: você tem 30 dias a partir da compra para pedir o reembolso integral, sem precisar justificar. O pedido é feito na própria Hotmart, na área de compras da sua conta, com o e-mail usado no pagamento. Se precisar de ajuda, é só escrever para falarcom@amigoviolao.com.",
   },
   {
     question: "Tem aplicativo para assistir às aulas?",
     answer:
-      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas e assistir sem internet.",
+      "Sim! O acesso às aulas é feito pela plataforma da Hotmart, que tem aplicativo gratuito para celular e tablet (Android e iOS). É só baixar o app da Hotmart, entrar com o e-mail usado na compra e todo o curso estará lá — dá inclusive para baixar as aulas dentro do app e assistir sem internet (o download fica só no aplicativo).",
   },
   {
     question: "É possível assistir pela TV?",

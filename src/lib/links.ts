@@ -1,5 +1,6 @@
-export const HOTMART_CHECKOUT_URL = "https://pay.hotmart.com/K46456415L";
-export const HOTMART_PROVIC_CHECKOUT_URL = "https://pay.hotmart.com/T4530896P";
+// Os checkouts de cada página saem de src/lib/ofertas.ts (checkoutDaPagina).
+// Não há mais checkout padrão aqui: um fallback antigo levaria a uma oferta
+// que já não existe sem ninguém perceber.
 
 /**
  * Area do aluno ("Já sou aluno"). Portal unificado da propria Hotmart: o aluno

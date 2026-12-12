@@ -9,7 +9,7 @@ type GuaranteeProps = {
 
 export default function Guarantee({
   heading = "Risco zero para você",
-  text = "Experimente o curso com seu filho por 30 dias. Se ele não se adaptar — ou se você não gostar por qualquer motivo — é só pedir o reembolso dentro da própria plataforma e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso.",
+  text = "Experimente o curso com seu filho por 30 dias. Se ele não se adaptar — ou se você não gostar por qualquer motivo — é só pedir o reembolso pela Hotmart e devolvemos 100% do valor, sem perguntas e sem burocracia. Todo o risco é nosso.",
 }: GuaranteeProps) {
   return (
     <section className="relative isolate overflow-hidden bg-white py-20">

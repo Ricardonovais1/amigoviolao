@@ -13,7 +13,7 @@ const features = [
   {
     title: "Tudo para você aprender",
     description:
-      "Videoaulas, jogos musicais interativos e certificados a cada módulo concluído.",
+      "Videoaulas, jogos musicais interativos e materiais em PDF para estudar com o violão na mão.",
   },
   {
     title: "Didática em primeiro lugar",
@@ -23,7 +23,7 @@ const features = [
   {
     title: "Turma de dúvidas responsável",
     description:
-      "Suporte por WhatsApp, comunidade e lives ao vivo para tirar todas as suas dúvidas.",
+      "Suporte por WhatsApp e comunidade de alunos para tirar todas as suas dúvidas.",
   },
 ];
 

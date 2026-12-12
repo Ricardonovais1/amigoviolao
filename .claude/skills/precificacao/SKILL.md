@@ -48,7 +48,10 @@ em R$ 330 redondos, que é a economia que a página anuncia. A linha "Economize
 R$ X hoje" é calculada pelo `PricingCTA` a partir da própria âncora — não há
 como ela divergir dos dois preços exibidos.
 
-Upgrade Estudantes → Professores: **R$ 280** (a diferença dos preços à vista).
+Upgrade Estudantes → Professores: **R$ 510** pelo preço cheio vigente (1.497 − 987),
+feito **pelo WhatsApp** (não há checkout de upgrade no Hotmart; decisão do
+Ricardo, 11/12/2026). Com a tabela de âncora abaixo, a diferença seria R$ 280.
+A função `valorDoUpgrade()` em `src/lib/ofertas.ts` calcula o valor vigente.
 
 ### Parcelamento
 
@@ -131,7 +134,7 @@ numa faixa e para compor as trilhas. Faixas: **carro-chefe** (397–497),
 | Formação docente (PROVIC, VEM) | 2 | | x |
 | **Total** | **16** | **14** | **16** |
 
-Só o SKU de Professores tem **certificação de 45h**. É o que sustenta os R$ 280
+Só o SKU de Professores tem **certificação de 45h**. É o que sustenta os R$ 510
 de diferença e o que impede o professor de comprar a turma mais barata.
 
 ## Invariantes
@@ -158,7 +161,7 @@ não o invariante.
 - **Piso**: nunca abaixo de 30% off o preço à vista. Pisos atuais: Estudantes
   **R$ 460**, Professores **R$ 656**.
 - **Promoção simultânea**: ao descontar, aplique a mesma % nos dois SKUs.
-  Descontar um só estreita a diferença de R$ 280 e mata o upgrade.
+  Descontar um só estreita a diferença do upgrade e o mata.
 - **Nunca anunciar desconto sobre a soma dos cursos** — a âncora é o preço de
   tabela do SKU, não o catálogo somado.
 - **Preço no build sai de `src/lib/ofertas.ts`**, não daqui. Para rodar uma

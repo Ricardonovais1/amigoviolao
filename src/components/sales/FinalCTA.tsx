@@ -1,12 +1,12 @@
 import Reveal from "../Reveal";
 import Ambient from "../Ambient";
-import { HOTMART_CHECKOUT_URL } from "@/lib/links";
 
 type FinalCTAProps = {
   heading?: string;
   subtext?: string;
   ctaText?: string;
-  checkoutUrl?: string;
+  /** Obrigatório: vem de checkoutDaPagina() em src/lib/ofertas.ts. */
+  checkoutUrl: string;
   guaranteeNote?: string;
 };
 
@@ -14,7 +14,7 @@ export default function FinalCTA({
   heading = "Seu filho está a um passo de descobrir a música",
   subtext = "Comece hoje. Se em até 30 dias você achar que não é para vocês, devolvemos 100% do valor — sem perguntas.",
   ctaText = "QUERO INSCREVER MEU FILHO AGORA",
-  checkoutUrl = HOTMART_CHECKOUT_URL,
+  checkoutUrl,
   guaranteeNote = "Garantia incondicional de 30 dias · Compra segura via Hotmart",
 }: FinalCTAProps) {
   return (

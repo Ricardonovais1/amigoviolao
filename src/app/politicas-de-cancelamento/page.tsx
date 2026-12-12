@@ -12,7 +12,7 @@ export default function PoliticasDeCancelamentoPage() {
   return (
     <LegalLayout
       title="Política de Cancelamento"
-      updatedAt="8 de julho de 2026"
+      updatedAt="11 de dezembro de 2026"
     >
       <p>
         Queremos que você aprenda violão com tranquilidade e confiança. Por
@@ -38,19 +38,23 @@ export default function PoliticasDeCancelamentoPage() {
       <h2>Como solicitar o cancelamento</h2>
       <ol>
         <li>
-          Envie um e-mail para{" "}
-          <a href="mailto:falarcom@amigoviolao.com">falarcom@amigoviolao.com</a>{" "}
-          a partir do mesmo e-mail utilizado na compra;
+          Entre na sua conta da <strong>Hotmart</strong> com o mesmo e-mail
+          utilizado na compra;
         </li>
         <li>
-          Informe que deseja cancelar a sua compra e, se quiser, o motivo (é
-          opcional);
+          Na área de compras, selecione o curso e peça o reembolso. Não é
+          preciso informar o motivo;
         </li>
         <li>
-          Você receberá a confirmação e as orientações do reembolso em até 72
-          horas.
+          A Hotmart confirma o pedido e faz a devolução pela forma de pagamento
+          utilizada, como explicado abaixo.
         </li>
       </ol>
+      <p>
+        Se tiver qualquer dificuldade, escreva para{" "}
+        <a href="mailto:falarcom@amigoviolao.com">falarcom@amigoviolao.com</a>{" "}
+        a partir do e-mail da compra, que ajudamos você em até 72 horas.
+      </p>
 
       <h2>Como funciona o reembolso</h2>
       <p>

@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
 import Ambient from "../Ambient";
-import { HOTMART_CHECKOUT_URL } from "@/lib/links";
 import type { CampanhaAtiva } from "@/lib/ofertas";
 import Contagem from "../Contagem";
 
 const defaultInclusions = [
   "As 3 Trilhas completas — Infantil, Iniciantes e Clássico",
   "Acesso vitalício",
-  "Suporte da comunidade Amigo Violão",
+  "Comunidade de alunos e suporte por WhatsApp",
   "Garantia incondicional de 30 dias",
 ];
 
@@ -29,7 +28,8 @@ type PricingCTAProps = {
   eyebrow?: string;
   heading?: string;
   ctaText?: string;
-  checkoutUrl?: string;
+  /** Obrigatório: vem de checkoutDaPagina() em src/lib/ofertas.ts. */
+  checkoutUrl: string;
   inclusions?: string[] | null;
   /** Valor de ancoragem, exibido riscado. */
   anchorPrice?: number;
@@ -49,7 +49,7 @@ export default function PricingCTA({
   eyebrow,
   heading = "O melhor curso de violão para crianças por apenas:",
   ctaText = "SIM! QUERO INSCREVER MEU FILHO!",
-  checkoutUrl = HOTMART_CHECKOUT_URL,
+  checkoutUrl,
   inclusions = defaultInclusions,
   anchorPrice = 697,
   installments = 12,
@@ -134,12 +134,26 @@ export default function PricingCTA({
           <p className="mt-2 text-lg font-semibold text-foreground/70">
             ou {formatBRL(cashPrice)} à vista
           </p>
+          {/* O total do parcelado à vista de quem compra: a parcela embute os
+              juros da Hotmart, e esconder a soma é o tipo de surpresa que
+              trava a compra no checkout. */}
+          <p className="mt-1 text-sm text-foreground/60">
+            No parcelado, {installments}x somam{" "}
+            {formatBRL(Math.round(installments * installmentPrice * 100) / 100)}
+          </p>
           <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-foreground/60">
-            Garantia de 30 dias
+            Garantia incondicional de 30 dias
           </p>
         </Reveal>
 
         <Reveal delay={140}>
+          {/* Quem chega ao checkout vê o nome do produto na Hotmart, que não é
+              o nome da página: sem este aviso, parece compra errada. */}
+          <p className="mx-auto mt-6 max-w-md text-xs leading-relaxed text-foreground/60">
+            Na Hotmart, o seu acesso aparece como{" "}
+            <strong className="font-semibold">NAVE AMIGO VIOLÃO</strong>: é o
+            nome da plataforma que reúne todos os cursos do Amigo Violão.
+          </p>
           <a
             href={checkoutUrl}
             className="mt-6 sheen inline-block w-full rounded-full bg-gradient-to-b from-green-600 to-green-700 px-8 py-4 text-center text-lg font-bold text-white shadow-buy transition-[transform,box-shadow] duration-200 ease-snappy hoverable:-translate-y-0.5 hoverable:shadow-buy-strong active:scale-[0.97] sm:w-auto sm:px-16"
