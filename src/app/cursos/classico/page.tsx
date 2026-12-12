@@ -21,6 +21,7 @@ import Faq from "@/components/sales/Faq";
 import { classicoFaqs } from "@/components/sales/faqData";
 import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import Trilhas from "@/components/sales/Trilhas";
+import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import {
   TRILHA_CARRO_CHEFE,
   bonusDaPagina,
@@ -223,6 +224,9 @@ export default function CursoDeClassicoPage() {
           rotuloDestaque="O seu ponto de partida"
           rotuloSecundario="Você também leva"
         />
+
+
+        <ComparaOfertas atual="estudantes" />
 
         <About paragraphs={bio} whatsappMessage={WHATSAPP_COURSE_MESSAGES.classico} />
         <ValueStack

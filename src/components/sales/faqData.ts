@@ -12,6 +12,12 @@ export const defaultFaqs: FaqItem[] = [
       "O curso Violão para Crianças foi feito para crianças de 5 a 12 anos. E o acesso inclui as três trilhas — Infantil, Iniciantes e Clássico —, então a partir dos 13 anos, e também o adulto que quiser aprender junto, segue pela Trilha Iniciantes, sem pagar nada a mais.",
   },
   {
+    // D12 (Ricardo, 12/12/2026): uma compra atende a família toda.
+    question: "Tenho mais de um filho. Preciso comprar um acesso para cada?",
+    answer:
+      "Não. Um acesso atende a família: os seus filhos estudam pela mesma conta da Hotmart, cada um no seu ritmo, e você pode aprender junto pela Trilha Iniciantes.",
+  },
+  {
     question: "As aulas são gravadas ou ao vivo?",
     answer:
       "Você terá acesso a aulas gravadas, dentro da plataforma da Hotmart, para assistir quando e quantas vezes quiser.",

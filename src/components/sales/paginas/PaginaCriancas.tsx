@@ -20,6 +20,7 @@ import Faq from "@/components/sales/Faq";
 import { defaultFaqs } from "@/components/sales/faqData";
 import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import Trilhas from "@/components/sales/Trilhas";
+import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import {
   TRILHA_CARRO_CHEFE,
   bonusDaPagina,
@@ -114,6 +115,9 @@ export default function PaginaCriancas({
           rotuloDestaque="O curso do seu filho"
           rotuloSecundario="Você também leva"
         />
+
+
+        <ComparaOfertas atual="estudantes" />
 
         <About whatsappMessage={WHATSAPP_COURSE_MESSAGES.criancas} />
         <ValueStack

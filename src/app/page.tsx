@@ -7,6 +7,7 @@ import Testimonials from "@/components/Testimonials";
 import HowItWorks from "@/components/HowItWorks";
 import VideoTestimonials from "@/components/VideoTestimonials";
 import Courses from "@/components/Courses";
+import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
 
@@ -27,6 +28,7 @@ export default function Home() {
         <Testimonials />
         <HowItWorks />
         <VideoTestimonials aspect="video" />
+        <ComparaOfertas heading="Duas ofertas, cinco portas de entrada" />
         <Courses />
         <About />
       </main>

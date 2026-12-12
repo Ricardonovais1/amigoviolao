@@ -15,6 +15,7 @@ import TextTestimonials from "@/components/sales/TextTestimonials";
 import ImageTestimonials from "@/components/sales/ImageTestimonials";
 import ProfessorsShowcase from "@/components/sales/ProfessorsShowcase";
 import Trilhas from "@/components/sales/Trilhas";
+import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import GuitPlayIncluso from "@/components/sales/GuitPlayIncluso";
 import LicencaMateriais from "@/components/sales/LicencaMateriais";
 import PricingCTA from "@/components/sales/PricingCTA";
@@ -202,7 +203,7 @@ export const faqs = [
   {
     question: "O Curso é muito longo? São quantos módulos e aulas?",
     answer:
-      "Meu objetivo com o curso é que você estude 100% do curso e aplique o máximo possível, então o curso é bem direto ao ponto, são 9 módulos + Bônus exclusivos, cada módulo tem em média 8 aulas, e por fim, cada aula tem em média 5 minutos.",
+      "Meu objetivo com o curso é que você estude 100% do curso e aplique o máximo possível, então o curso é bem direto ao ponto, são 10 módulos + Bônus exclusivos, cada módulo tem em média 8 aulas, e por fim, cada aula tem em média 5 minutos.",
   },
   {
     question: "Quantas horas de estudo precisa por dia para ter resultados?",
@@ -375,6 +376,11 @@ export default function PaginaProfessores({
         <GuitPlayIncluso />
 
         <LicencaMateriais />
+
+        <ComparaOfertas
+          atual="professores"
+          subheading="Se você não pretende dar aulas, Estudantes já entrega as três trilhas por um valor menor. O que só existe aqui é a formação para ensinar."
+        />
 
         <ProvicFeatures />
 

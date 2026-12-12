@@ -33,6 +33,9 @@ export const WHATSAPP_COURSE_MESSAGES = {
   professores: `${WHATSAPP_GREETING} Estou buscando informações sobre o curso para professores (PROVIC).`,
 } as const;
 
+/** Quem já é aluno de Estudantes e quer passar para a Formação (upgrade). */
+export const WHATSAPP_GREETING_UPGRADE = `${WHATSAPP_GREETING} Já sou aluno de Estudantes e quero fazer o upgrade para a Formação de Professores.`;
+
 /**
  * A página /links é a da bio do Instagram: quem chega ali não está "no site",
  * por isso a saudação é outra.
