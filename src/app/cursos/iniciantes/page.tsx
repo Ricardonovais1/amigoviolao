@@ -190,9 +190,8 @@ export default function CursoParaIniciantesPage() {
           rotuloSecundario="Você também leva"
         />
 
-        <ComparaOfertas atual="estudantes" />
-
         <About whatsappMessage={WHATSAPP_COURSE_MESSAGES.iniciantes} />
+        <ComparaOfertas atual="estudantes" />
         <ValueStack
           coreItems={valueStackCoreItems}
           bonuses={valueStackBonuses}

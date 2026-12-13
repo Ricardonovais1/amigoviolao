@@ -226,9 +226,8 @@ export default function CursoDeClassicoPage() {
         />
 
 
-        <ComparaOfertas atual="estudantes" />
-
         <About paragraphs={bio} whatsappMessage={WHATSAPP_COURSE_MESSAGES.classico} />
+        <ComparaOfertas atual="estudantes" />
         <ValueStack
           coreItems={valueStackCoreItems}
           bonuses={valueStackBonuses}

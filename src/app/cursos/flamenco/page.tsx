@@ -337,8 +337,6 @@ export default function CursoDeFlamencoPage() {
         />
 
 
-        <ComparaOfertas atual="estudantes" />
-
         <About
           name="Cleber Assumpção"
           photo={{
@@ -371,6 +369,7 @@ export default function CursoDeFlamencoPage() {
           eyebrow="Ouça o professor"
           heading="Cleber Assumpção tocando"
         />
+        <ComparaOfertas atual="estudantes" />
         <ValueStack
           coreItems={valueStackCoreItems}
           bonuses={valueStackBonuses}

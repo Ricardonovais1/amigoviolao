@@ -117,9 +117,8 @@ export default function PaginaCriancas({
         />
 
 
-        <ComparaOfertas atual="estudantes" />
-
         <About whatsappMessage={WHATSAPP_COURSE_MESSAGES.criancas} />
+        <ComparaOfertas atual="estudantes" />
         <ValueStack
           coreItems={coreItems}
           bonuses={bonusFormatado}
