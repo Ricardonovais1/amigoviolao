@@ -10,11 +10,17 @@ const defaultAudience = [
 
 type WhoIsItForProps = {
   audience?: string[];
+  /**
+   * "Para quem não é": a auditoria do Muse pede as duas listas, para quem não
+   * é o público desistir antes da compra (e não pedir reembolso depois).
+   */
+  notFor?: string[];
   image?: { src: string; alt: string; width: number; height: number };
 };
 
 export default function WhoIsItFor({
   audience = defaultAudience,
+  notFor,
   image = {
     src: "/images/legacy/ilustracao-1.webp",
     alt: "Ilustração de material de estudo de violão",
@@ -47,6 +53,23 @@ export default function WhoIsItFor({
               </li>
             ))}
           </ol>
+          {notFor && notFor.length > 0 && (
+            <>
+              <h3 className="mt-8 text-xl font-extrabold text-charcoal">
+                Para quem não é
+              </h3>
+              <ul className="mt-4 space-y-3 text-foreground/80">
+                {notFor.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span aria-hidden="true" className="font-bold text-charcoal/60">
+                      ✕
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </Reveal>
       </div>
     </section>

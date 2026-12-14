@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
 
-const defaultModules = [
+/** Os 6 módulos do curso infantil. A ficha técnica de Crianças lista os mesmos nomes. */
+export const modulosCriancas = [
   {
     title: "Músicas de cordas soltas",
     image:
@@ -48,7 +49,7 @@ type CourseModulesProps = {
 
 export default function CourseModules({
   heading = "Conteúdos do curso de violão para crianças:",
-  modules = defaultModules,
+  modules = modulosCriancas,
   columns = 3,
   captions = true,
 }: CourseModulesProps) {

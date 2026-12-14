@@ -10,10 +10,13 @@ export default function SalesHero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2">
         <Reveal>
           <h1 className="text-[1.7rem] font-extrabold leading-tight text-white sm:text-[2.15rem]">
-            Seu filho aprende violão brincando.
+            Curso de violão online para crianças de 5 a 12 anos
           </h1>
+          {/* H1 factual, a emoção vem logo embaixo (Ricardo, 14/12/2026, a
+              partir da auditoria do Muse): o título diz o que se compra. */}
           <p className="mt-4 text-lg font-semibold text-primary">
-            Você ganha momentos em família que ficam para sempre.
+            Seu filho aprende violão brincando, e você ganha momentos em
+            família que ficam para sempre.
           </p>
           <AssinaturaRicardo foco="criancas" />
 

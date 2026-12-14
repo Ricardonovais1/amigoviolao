@@ -35,7 +35,7 @@ export default function SalesWhyLearn({
       <div className="mx-auto max-w-6xl px-6 text-center">
         <Reveal>
           <h2 className="text-3xl font-extrabold text-primary">
-            Porque aprender no Amigo Violão?
+            Por que aprender no Amigo Violão?
           </h2>
         </Reveal>
 

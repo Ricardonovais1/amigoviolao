@@ -9,7 +9,9 @@ import PromoBanner from "@/components/sales/PromoBanner";
 import SalesHero from "@/components/sales/SalesHero";
 import FeatureBadges from "@/components/sales/FeatureBadges";
 import SalesWhyLearn from "@/components/sales/SalesWhyLearn";
-import CourseModules from "@/components/sales/CourseModules";
+import CourseModules, { modulosCriancas } from "@/components/sales/CourseModules";
+import FichaTecnica from "@/components/sales/FichaTecnica";
+import PapelDosPais from "@/components/sales/PapelDosPais";
 import CommonMistakes from "@/components/sales/CommonMistakes";
 import WhoIsItFor from "@/components/sales/WhoIsItFor";
 import PricingCTA from "@/components/sales/PricingCTA";
@@ -22,6 +24,7 @@ import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import Trilhas from "@/components/sales/Trilhas";
 import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import {
+  TRILHAS,
   TRILHA_CARRO_CHEFE,
   bonusDaPagina,
   checkoutDaPagina,
@@ -74,6 +77,88 @@ const bonusFormatado = bonus.map((b) => ({
   description: b.descricao,
 }));
 
+const TOTAL_CURSOS = TRILHAS.reduce((soma, t) => soma + t.cursos.length, 0);
+
+const paraQuemNaoE = [
+  "Para crianças com menos de 5 anos: o curso começa aos 5.",
+  "Para quem procura aulas ao vivo ou correção individual de vídeo: as aulas são gravadas, e as dúvidas são tiradas na comunidade de alunos e pelo WhatsApp.",
+  "Para quem quer se preparar para dar aulas de violão: para isso existe a Formação de Professores.",
+];
+
+/**
+ * Ficha técnica (auditoria do Muse, 11/12/2026): os fatos que um pai precisa
+ * para decidir, no topo e em texto. Ainda faltam aulas e horas do curso
+ * infantil: só o Hotmart Club tem essa contagem. Entram aqui quando o Ricardo
+ * passar os números.
+ */
+const total = Math.round(preco.parcelas * preco.parcela * 100) / 100;
+const ficha = [
+  {
+    rotulo: "Para quem é",
+    valor:
+      "Crianças de 5 a 12 anos, mesmo as que nunca tocaram. Os pais não precisam saber tocar.",
+  },
+  {
+    rotulo: "Professor",
+    valor:
+      "Ricardo Novais, professor de violão há mais de 20 anos e pesquisador do ensino do violão para crianças.",
+  },
+  {
+    rotulo: "Curso infantil",
+    valor: `${modulosCriancas.length} módulos: ${modulosCriancas
+      .map((m) => m.title)
+      .join(", ")
+      .replace(/, ([^,]*)$/, " e $1")}.`,
+  },
+  {
+    rotulo: "Também incluído",
+    valor: `As trilhas Iniciantes e Clássico, para os irmãos mais velhos e para você aprender junto: ${TOTAL_CURSOS} cursos ao todo, mais ${bonus.length} bônus.`,
+  },
+  {
+    rotulo: "Formato",
+    valor:
+      "Aulas gravadas na Hotmart, no navegador, no app de celular e tablet ou na TV. Sem aulas ao vivo.",
+  },
+  {
+    rotulo: "Acesso",
+    valor:
+      "Vitalício. Um acesso atende a família toda: os seus filhos estudam pela mesma conta.",
+  },
+  {
+    rotulo: "Suporte",
+    valor: "Comunidade de alunos e WhatsApp.",
+  },
+  {
+    rotulo: "Certificado",
+    valor:
+      "Não há. O certificado de 45 horas é da Formação de Professores.",
+  },
+  {
+    rotulo: "Preço",
+    valor: (
+      <>
+        {formatarBRL(preco.aVista)} à vista ou {preco.parcelas}x de{" "}
+        {formatarBRL(preco.parcela)} (total {formatarBRL(total)}).{" "}
+        <a
+          href="#comprar"
+          className="font-semibold text-primary-dark underline decoration-primary-dark/30 underline-offset-2 hoverable:decoration-primary-dark"
+        >
+          Ver o preço
+        </a>
+      </>
+    ),
+  },
+  {
+    rotulo: "Garantia",
+    valor: "30 dias, incondicional, pedida pela própria Hotmart.",
+  },
+  {
+    rotulo: "Nome na Hotmart",
+    valor:
+      "NAVE AMIGO VIOLÃO, a plataforma que reúne os cursos. É o nome que aparece no checkout e no recibo.",
+  },
+];
+
 /**
  * A página de venda do curso para crianças. A rota /cursos/criancas a usa como
  * está; a página de obrigado de um material grátis passa `topo` (o download do
@@ -96,16 +181,11 @@ export default function PaginaCriancas({
         <PromoBanner text="⭐ Mais de 1.600 alunos • 🎸 14 cursos inclusos • ⚡ Acesso imediato • 🛡️ 30 dias de garantia" />
         <SalesHero />
         <FeatureBadges />
-        <SalesWhyLearn />
-        <CourseModules />
-        <VideoTestimonials aspect="video" />
-        <ImageTestimonials
-          heading="O que as famílias estão dizendo"
-          subheading="Mensagens reais de pais e crianças aprendendo violão com o Amigo Violão."
-          screenshots={screenshots}
+        <FichaTecnica
+          heading="O curso em resumo"
+          intro="Você entra pela Trilha Infantil e leva também as trilhas Iniciantes e Clássico, no mesmo acesso. No Amigo Violão, essa oferta se chama Estudantes."
+          itens={ficha}
         />
-        <CommonMistakes />
-        <WhoIsItFor />
 
         <Trilhas
           heading="E você ainda leva as outras duas trilhas"
@@ -115,9 +195,18 @@ export default function PaginaCriancas({
           rotuloDestaque="O curso do seu filho"
           rotuloSecundario="Você também leva"
         />
-
-
+        <WhoIsItFor notFor={paraQuemNaoE} />
+        <CourseModules />
+        <PapelDosPais />
+        <SalesWhyLearn />
+        <CommonMistakes />
         <About whatsappMessage={WHATSAPP_COURSE_MESSAGES.criancas} />
+        <VideoTestimonials aspect="video" />
+        <ImageTestimonials
+          heading="O que as famílias estão dizendo"
+          subheading="Mensagens reais de pais e crianças aprendendo violão com o Amigo Violão."
+          screenshots={screenshots}
+        />
         <ComparaOfertas atual="estudantes" />
         <ValueStack
           coreItems={coreItems}

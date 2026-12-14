@@ -20,7 +20,7 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "As aulas são gravadas ou ao vivo?",
     answer:
-      "Você terá acesso a aulas gravadas, dentro da plataforma da Hotmart, para assistir quando e quantas vezes quiser.",
+      "As aulas são gravadas, dentro da plataforma da Hotmart, para assistir quando e quantas vezes quiser. Não há aulas ao vivo nem correção individual de vídeo: as dúvidas são tiradas na comunidade de alunos e pelo WhatsApp.",
   },
   {
     question: "O que exatamente está incluído no acesso?",
@@ -35,7 +35,19 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "Aqui em casa ninguém sabe nada. Funciona para nós?",
     answer:
-      "Não apenas funciona, como o curso foi pensado também para famílias como a sua. Você verá que as crianças realmente aprendem, então tudo que você terá que fazer é auxiliá-las em momentos pontuais, como o acesso, por exemplo.",
+      "Funciona: o curso foi pensado para famílias como a sua, e você não precisa saber tocar. De 5 a 7 anos, o ideal é um adulto sentar junto durante a aula. De 8 a 12, a maioria assiste sozinha, e o adulto ajuda a entrar na plataforma e confere a prática da semana. Isso depende da dinâmica de cada família e de cada criança.",
+  },
+  {
+    // Ricardo, 14/12/2026. A mesma resposta está em PapelDosPais.tsx.
+    question: "Quanto tempo meu filho precisa praticar?",
+    answer:
+      "De 10 a 15 minutos por dia, 5 vezes por semana. Pouco tempo e muitos dias: uma rotina curta, que a criança aguenta.",
+  },
+  {
+    // Ricardo, 14/12/2026. A mesma resposta está em PapelDosPais.tsx.
+    question: "Qual violão devo comprar para o meu filho?",
+    answer:
+      "Até os 11 anos, violão 3/4. A partir dos 12, violão inteiro. Sempre com cordas de nylon, que são mais macias para os dedos.",
   },
   {
     question: "Online dá certo mesmo?",

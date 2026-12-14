@@ -54,7 +54,7 @@ export default function WhyLearn({
                 O método
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
-                Porque aprender no Amigo Violão?
+                Por que aprender no Amigo Violão?
               </h2>
               {/* Filete curto no lugar de uma régua de largura total: dá
                   acabamento ao título sem cortar a seção ao meio. */}
