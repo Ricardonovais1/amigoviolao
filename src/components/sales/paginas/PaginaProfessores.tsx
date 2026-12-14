@@ -26,12 +26,15 @@ import Faq from "@/components/sales/Faq";
 import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import { WHATSAPP_COURSE_MESSAGES } from "@/lib/links";
 import {
+  CONTEUDO,
   GUITPLAY_NA_FORMACAO,
+  MODULOS_PROVIC,
   TRILHAS,
   VALOR_GUITPLAY_NA_FORMACAO,
   bonusDaPagina,
   checkoutDaPagina,
   formatarBRL,
+  formatarDuracao,
   formatarInteiroBRL,
   precoDaPagina,
   totalDosBonus,
@@ -203,7 +206,7 @@ export const faqs = [
   {
     question: "O Curso é muito longo? São quantos módulos e aulas?",
     answer:
-      "Meu objetivo com o curso é que você estude 100% do curso e aplique o máximo possível, então o curso é bem direto ao ponto, são 10 módulos + Bônus exclusivos, cada módulo tem em média 8 aulas, e por fim, cada aula tem em média 5 minutos.",
+      `Meu objetivo é que você estude 100% do curso e aplique o máximo possível, então ele é direto ao ponto. O PROVIC tem ${CONTEUDO.provic.modulos} módulos, com ${CONTEUDO.provic.aulas} videoaulas e cerca de ${formatarDuracao(CONTEUDO.provic.segundos)} de aula; com os bônus, são ${CONTEUDO.provicComBonus.aulas} videoaulas e ${formatarDuracao(CONTEUDO.provicComBonus.segundos)}. O VEM soma mais ${CONTEUDO.vem.aulas} videoaulas, ${formatarDuracao(CONTEUDO.vem.segundos)}. E as 3 Trilhas vêm completas, com os seus próprios cursos.`,
   },
   {
     question: "Quantas horas de estudo precisa por dia para ter resultados?",
@@ -362,6 +365,12 @@ export default function PaginaProfessores({
           heading="Módulos do curso Provic:"
           modules={modules}
           columns={4}
+          captions={false}
+          programa={{
+            titulo: `Os ${MODULOS_PROVIC.length} módulos do PROVIC, como estão na plataforma`,
+            itens: MODULOS_PROVIC.map((nome, i) => `Módulo ${i}: ${nome}`),
+            nota: `${CONTEUDO.provic.aulas} videoaulas, cerca de ${formatarDuracao(CONTEUDO.provic.segundos)} de aula, mais os bônus: Mais músicas com cordas soltas, Músicas de filmes e o Dicionário de Batidas.`,
+          }}
         />
 
         <Trilhas

@@ -1,4 +1,10 @@
+import { CONTEUDO as C, formatarDuracao as dur, somaConteudo } from "@/lib/ofertas";
+
 export type FaqItem = { question: string; answer: string };
+
+// Aulas e horas saem de CONTEUDO (contagem no Hotmart Club, 14/12/2026).
+const infantilMaisMovi = somaConteudo(C.criancas, C.iniciantes);
+const classico4 = somaConteudo(C.leitura, C.teoria, C.tecnica, C.pecas);
 
 export const defaultFaqs: FaqItem[] = [
   {
@@ -20,12 +26,18 @@ export const defaultFaqs: FaqItem[] = [
   {
     question: "As aulas são gravadas ou ao vivo?",
     answer:
-      "As aulas são gravadas, dentro da plataforma da Hotmart, para assistir quando e quantas vezes quiser. Não há aulas ao vivo nem correção individual de vídeo: as dúvidas são tiradas na comunidade de alunos e pelo WhatsApp.",
+      "As aulas são gravadas, dentro da plataforma da Hotmart, para assistir quando e quantas vezes quiser. Não há aulas ao vivo. As dúvidas são tiradas na comunidade de alunos e pelo WhatsApp, e você pode mandar pelo WhatsApp um vídeo do seu filho tocando: o Ricardo assiste e corrige.",
   },
   {
     question: "O que exatamente está incluído no acesso?",
     answer:
       "As 3 Trilhas completas, com 14 cursos entre elas: a Trilha Infantil (Violão para Crianças, Músicas Gospel, Melodias de guitarra e Jogos interativos), a Trilha Iniciantes (Violão para Iniciantes, Cifras facilitadas, Dicionário de Ritmos, Tópicos de violão popular e Universos Pentatônica) e a Trilha Clássico (Leitura musical, Teoria musical, Técnicas de violão, Peças de violão solo e Técnicas de violão flamenco). Mais os bônus, acesso vitalício e a comunidade de alunos.",
+  },
+  {
+    // Ricardo, 14/12/2026: o Violão para Iniciantes (MOVI) é a continuação
+    // direta do curso infantil, e a conta das aulas soma os dois.
+    question: "Quantas aulas tem o curso?",
+    answer: `O curso Violão para Crianças e a continuação direta dele, o Violão para Iniciantes, somam ${infantilMaisMovi.aulas} videoaulas, cerca de ${dur(infantilMaisMovi.segundos)} de aula. Além deles, o acesso traz os outros cursos das três trilhas.`,
   },
   {
     question: "O curso dá certificado?",
@@ -41,7 +53,7 @@ export const defaultFaqs: FaqItem[] = [
     // Ricardo, 14/12/2026. A mesma resposta está em PapelDosPais.tsx.
     question: "Quanto tempo meu filho precisa praticar?",
     answer:
-      "De 10 a 15 minutos por dia, 5 vezes por semana. Pouco tempo e muitos dias: uma rotina curta, que a criança aguenta.",
+      "A sugestão é de 10 a 15 minutos por dia, 5 vezes por semana: pouco tempo e muitos dias, uma rotina curta que a criança aguenta. É uma sugestão, não uma obrigação: o curso fica aberto 24 horas por dia, 7 dias por semana, e cada família encontra o seu ritmo.",
   },
   {
     // Ricardo, 14/12/2026. A mesma resposta está em PapelDosPais.tsx.
@@ -111,6 +123,10 @@ export const iniciantesFaqs: FaqItem[] = [
     question: "O que diferencia este curso de outros cursos de violão?",
     answer:
       "1 – Metodologia que funciona inclusive para crianças e alunos com mais dificuldades, usando recursos que preparam a musculatura, o entendimento musical e a coordenação motora, antes de chegar ao que outros métodos consideram “fácil”, que são os acordes e batidas. 2 – Suporte de verdade: a comunidade de alunos e o WhatsApp para tirar dúvidas, para ninguém ficar travado pelo fato do curso ser online. 3 – Cursos diferentes na plataforma para públicos diferentes. Crianças aprendem de um jeito diferente de adultos. E os objetivos de cada um são diferentes.",
+  },
+  {
+    question: "Quantas aulas tem o curso?",
+    answer: `O Violão para Iniciantes tem ${C.iniciantes.modulos} módulos, com ${C.iniciantes.aulas} videoaulas e cerca de ${dur(C.iniciantes.segundos)} de aula. Além dele, o acesso traz os outros cursos das três trilhas.`,
   },
   {
     question: "Este curso me levará a um nível avançado?",
@@ -191,7 +207,7 @@ export const classicoFaqs: FaqItem[] = [
   {
     question: "O curso é muito longo? São quantos módulos e aulas?",
     answer:
-      "O programa de violão clássico possui 4 cursos: Leitura (17 módulos com aprox. 50 vídeo aulas), Teoria (4 módulos com aprox. 20 vídeo aulas), Técnica (5 módulos, com aprox. 15 vídeo aulas) e Repertório (6 módulos com aprox. 15 vídeo aulas). Além deles, a trilha traz como extra o curso de Técnicas de violão flamenco, do professor Cleber Assumpção.",
+      `O programa de violão clássico tem 4 cursos, com ${classico4.aulas} videoaulas e cerca de ${dur(classico4.segundos)} de aula: Leitura musical (${C.leitura.modulos} módulos, ${C.leitura.aulas} videoaulas, ${dur(C.leitura.segundos)}), Teoria musical (${C.teoria.modulos} módulos, ${C.teoria.aulas} videoaulas, ${dur(C.teoria.segundos)}), Técnica (${C.tecnica.modulos} módulos, ${C.tecnica.aulas} videoaulas, ${dur(C.tecnica.segundos)}) e Repertório (${C.pecas.modulos} módulos, ${C.pecas.aulas} videoaulas, ${dur(C.pecas.segundos)}). Além deles, a trilha traz como extra o curso de Técnicas de violão flamenco, do professor Cleber Assumpção, com ${C.flamenco.aulas} videoaulas e ${dur(C.flamenco.segundos)}.`,
   },
   {
     question: "Quantas horas de estudo precisa por dia para ter resultados?",

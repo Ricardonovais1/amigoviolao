@@ -45,6 +45,13 @@ type CourseModulesProps = {
    * título continua acessível pelo `alt`.
    */
   captions?: boolean;
+  /**
+   * O programa em texto, abaixo das imagens: a lista que o aluno vai
+   * encontrar na plataforma. A auditoria do Muse pede o programa em texto
+   * HTML, não só em arte. Em Professores, as imagens viram ilustração e a
+   * lista traz os nomes do Hotmart (Ricardo, 14/12/2026).
+   */
+  programa?: { titulo: string; itens: string[]; nota?: string };
 };
 
 export default function CourseModules({
@@ -52,6 +59,7 @@ export default function CourseModules({
   modules = modulosCriancas,
   columns = 3,
   captions = true,
+  programa,
 }: CourseModulesProps) {
   return (
     <section className="bg-cream py-16">
@@ -88,6 +96,24 @@ export default function CourseModules({
             </Reveal>
           ))}
         </div>
+
+        {programa && (
+          <Reveal>
+            <div className="mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-6 text-left shadow-sm sm:p-8">
+              <h3 className="text-lg font-extrabold text-charcoal">
+                {programa.titulo}
+              </h3>
+              <ol className="mt-4 space-y-2 text-foreground/80">
+                {programa.itens.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ol>
+              {programa.nota && (
+                <p className="mt-4 text-sm text-foreground/65">{programa.nota}</p>
+              )}
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

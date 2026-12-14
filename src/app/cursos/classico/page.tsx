@@ -23,12 +23,14 @@ import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import Trilhas from "@/components/sales/Trilhas";
 import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import {
+  CONTEUDO,
   TRILHA_CARRO_CHEFE,
   bonusDaPagina,
   checkoutDaPagina,
   formatarBRL,
   formatarInteiroBRL,
   precoDaPagina,
+  somaConteudo,
   totalDosBonus,
   trilhasDaPagina,
 } from "@/lib/ofertas";
@@ -123,7 +125,7 @@ const obstacles = [
 
 const valueStackCoreItems = [
   "As 3 Trilhas completas — Clássico, Iniciantes e Infantil (14 cursos)",
-  "Mais de 100 videoaulas de leitura, teoria, técnica e repertório",
+  `${somaConteudo(CONTEUDO.leitura, CONTEUDO.teoria, CONTEUDO.tecnica, CONTEUDO.pecas).aulas} videoaulas de leitura, teoria, técnica e repertório`,
   "20 quizzes interativos de teoria e leitura",
   "Acesso vitalício, com app para celular, tablet e TV",
   "Comunidade de alunos e suporte por WhatsApp",

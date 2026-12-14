@@ -24,11 +24,14 @@ import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
 import Trilhas from "@/components/sales/Trilhas";
 import ComparaOfertas from "@/components/sales/ComparaOfertas";
 import {
+  CONTEUDO,
   TRILHAS,
   TRILHA_CARRO_CHEFE,
   bonusDaPagina,
   checkoutDaPagina,
   formatarBRL,
+  formatarDuracao,
+  somaConteudo,
   formatarInteiroBRL,
   precoDaPagina,
   totalDosBonus,
@@ -81,16 +84,17 @@ const TOTAL_CURSOS = TRILHAS.reduce((soma, t) => soma + t.cursos.length, 0);
 
 const paraQuemNaoE = [
   "Para crianças com menos de 5 anos: o curso começa aos 5.",
-  "Para quem procura aulas ao vivo ou correção individual de vídeo: as aulas são gravadas, e as dúvidas são tiradas na comunidade de alunos e pelo WhatsApp.",
+  "Para quem procura aulas ao vivo: as aulas são gravadas. As dúvidas são tiradas na comunidade de alunos e pelo WhatsApp, onde o Ricardo também corrige os vídeos que os alunos mandam.",
   "Para quem quer se preparar para dar aulas de violão: para isso existe a Formação de Professores.",
 ];
 
 /**
  * Ficha técnica (auditoria do Muse, 11/12/2026): os fatos que um pai precisa
- * para decidir, no topo e em texto. Ainda faltam aulas e horas do curso
- * infantil: só o Hotmart Club tem essa contagem. Entram aqui quando o Ricardo
- * passar os números.
+ * para decidir, no topo e em texto. Aulas e horas somam o curso infantil e o
+ * Violão para Iniciantes, que o Ricardo considera a continuação direta dele
+ * (14/12/2026); a contagem é a do Hotmart Club, em ofertas.ts.
  */
+const infantilMaisMovi = somaConteudo(CONTEUDO.criancas, CONTEUDO.iniciantes);
 const total = Math.round(preco.parcelas * preco.parcela * 100) / 100;
 const ficha = [
   {
@@ -108,7 +112,7 @@ const ficha = [
     valor: `${modulosCriancas.length} módulos: ${modulosCriancas
       .map((m) => m.title)
       .join(", ")
-      .replace(/, ([^,]*)$/, " e $1")}.`,
+      .replace(/, ([^,]*)$/, " e $1")}. Com o Violão para Iniciantes, que continua de onde ele para, são ${infantilMaisMovi.aulas} videoaulas, cerca de ${formatarDuracao(infantilMaisMovi.segundos)} de aula.`,
   },
   {
     rotulo: "Também incluído",
@@ -126,7 +130,8 @@ const ficha = [
   },
   {
     rotulo: "Suporte",
-    valor: "Comunidade de alunos e WhatsApp.",
+    valor:
+      "Comunidade de alunos e WhatsApp. Pelo WhatsApp você manda vídeos do seu filho tocando, e o Ricardo corrige.",
   },
   {
     rotulo: "Certificado",

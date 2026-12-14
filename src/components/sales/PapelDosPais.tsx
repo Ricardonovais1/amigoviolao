@@ -8,7 +8,8 @@ import Reveal from "../Reveal";
  *
  * Respostas do Ricardo em 14/12/2026:
  * - acompanhamento por idade, deixando claro que depende de cada família;
- * - prática de 10 a 15 minutos, 5 vezes por semana;
+ * - prática de 10 a 15 minutos, 5 vezes por semana, como SUGESTÃO (o curso
+ *   fica aberto 24h por dia, 7 dias por semana);
  * - violão 3/4 até os 11 anos, inteiro a partir dos 12, cordas de nylon.
  *
  * As mesmas respostas estão na FAQ (faqData.ts): mudou aqui, muda lá.
@@ -25,8 +26,8 @@ const blocos = [
   {
     titulo: "Quanto tempo de prática",
     texto: [
-      "De 10 a 15 minutos por dia, 5 vezes por semana.",
-      "Pouco tempo e muitos dias: uma rotina curta, que a criança aguenta.",
+      "A sugestão é de 10 a 15 minutos por dia, 5 vezes por semana: pouco tempo e muitos dias, uma rotina curta que a criança aguenta.",
+      "É uma sugestão, não uma obrigação. O curso fica aberto 24 horas por dia, 7 dias por semana, e cada família encontra o seu ritmo.",
     ],
   },
   {

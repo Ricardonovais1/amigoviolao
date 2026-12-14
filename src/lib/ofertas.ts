@@ -244,6 +244,65 @@ export const TRILHAS: Trilha[] = [
   },
 ];
 
+/* --------------------------------------------------------- conteúdo */
+
+/**
+ * Videoaulas e duração de cada curso, contadas no Hotmart Club da NAVE AMIGO
+ * VIOLÃO em 14/12/2026 (soma de mediaDurationInSeconds das aulas de cada
+ * trilha). "Aulas" = aulas com vídeo; páginas só com PDF ou texto ficam fora.
+ * Recontar quando um curso ganhar ou perder aulas.
+ */
+export type Conteudo = { modulos: number; aulas: number; segundos: number };
+
+export const CONTEUDO = {
+  /** No Hotmart: 5 módulos com vídeo (0, 1, 3, 4 e 5). O site mantém os 6 nomes antigos (Ricardo, 14/12). */
+  criancas: { modulos: 5, aulas: 39, segundos: 14740 },
+  /** MOVI. Para o Ricardo, continuação direta do curso infantil. */
+  iniciantes: { modulos: 6, aulas: 59, segundos: 15866 },
+  leitura: { modulos: 19, aulas: 87, segundos: 5686 },
+  teoria: { modulos: 4, aulas: 20, segundos: 4064 },
+  tecnica: { modulos: 6, aulas: 19, segundos: 3221 },
+  pecas: { modulos: 7, aulas: 26, segundos: 11563 },
+  /** 8 módulos de técnica, mais a introdução e o final (10 no Hotmart). */
+  flamenco: { modulos: 8, aulas: 57, segundos: 19870 },
+  /** Módulos 0 a 9, sem os bônus. */
+  provic: { modulos: 10, aulas: 82, segundos: 26498 },
+  /** Com os bônus (Mais músicas com cordas soltas, Músicas de filmes, Dicionário de Batidas). */
+  provicComBonus: { modulos: 14, aulas: 119, segundos: 29507 },
+  vem: { modulos: 6, aulas: 33, segundos: 7458 },
+} satisfies Record<string, Conteudo>;
+
+/** Os 10 módulos do PROVIC, com os nomes do Hotmart Club (decisão do Ricardo, 14/12/2026). */
+export const MODULOS_PROVIC = [
+  "Preparando para começar o curso",
+  "Tocar brincando (cordas soltas)",
+  "Tapete mágico (usando apenas um dedo da mão esquerda)",
+  "Pelo braço do violão",
+  "Pelas cordas do violão",
+  "Músicas de acordes",
+  "Primeiros solos",
+  "Jogos e brincadeiras didáticas de violão",
+  "Leitura relativa passo a passo",
+  "Leitura absoluta",
+];
+
+/** Soma de cursos: aulas e segundos. */
+export function somaConteudo(...cs: Conteudo[]): { aulas: number; segundos: number } {
+  return cs.reduce(
+    (t, c) => ({ aulas: t.aulas + c.aulas, segundos: t.segundos + c.segundos }),
+    { aulas: 0, segundos: 0 },
+  );
+}
+
+/** 30606 → "8h30"; 3221 → "54 min". */
+export function formatarDuracao(segundos: number): string {
+  const min = Math.round(segundos / 60);
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (h === 0) return `${m} min`;
+  return `${h}h${String(m).padStart(2, "0")}`;
+}
+
 /**
  * Ordem de exibição das trilhas em cada página: o carro-chefe primeiro e, logo
  * depois, a trilha mais adjacente àquele público — quem chega pelo Clássico
