@@ -9,13 +9,17 @@ export default function ProvicHero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2">
         <Reveal>
           <h1 className="text-[1.7rem] font-extrabold leading-tight text-white sm:text-[2.15rem]">
-            Domine a pedagogia do violão infantil. Suas aulas mais leves,
-            divertidas e lucrativas.
+            Formação para professores de violão para crianças
           </h1>
+          {/* H1 factual, a promessa vem logo embaixo e inclui os iniciantes de
+              outras idades (Ricardo, 14/12/2026, a partir da auditoria do Muse). */}
           <p className="mt-4 text-lg font-semibold text-primary">
-            Uma formação 100% prática em didática e ludicidade do violão
-            infantil. Aprenda a destravar o aprendizado das crianças desde a
-            primeira aula.
+            Domine a pedagogia do violão infantil: aulas mais leves, divertidas
+            e lucrativas, inclusive com iniciantes de todas as idades.
+          </p>
+          <p className="mt-3 text-base text-white/80">
+            Uma formação online e prática em didática e ludicidade do violão,
+            com certificado de 45 horas.
           </p>
           <AssinaturaRicardo foco="criancas" />
 

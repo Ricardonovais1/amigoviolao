@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cursos/criancas" },
   title: "Curso de Violão para Crianças - Amigo Violão",
   description:
-    "Desperte o talento musical de seu filho com o violão. O melhor curso de violão para crianças do Brasil, com o professor Ricardo Novais.",
+    "Curso de violão online para crianças de 5 a 12 anos, com o professor Ricardo Novais. Aulas gravadas, acesso vitalício para a família toda e garantia incondicional de 30 dias.",
 };
 
 const courseJsonLd = {
@@ -17,7 +17,7 @@ const courseJsonLd = {
   "@type": "Course",
   name: "Curso de Violão para Crianças",
   description:
-    "Desperte o talento musical de seu filho com o violão. O melhor curso de violão para crianças do Brasil, com o professor Ricardo Novais.",
+    "Curso de violão online para crianças de 5 a 12 anos, com o professor Ricardo Novais. Aulas gravadas, acesso vitalício para a família toda e garantia incondicional de 30 dias.",
   url: "https://amigoviolao.com/cursos/criancas",
   inLanguage: "pt-BR",
   provider: {

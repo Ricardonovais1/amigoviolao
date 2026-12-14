@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import About from "@/components/About";
-import Reveal from "@/components/Reveal";
 import PromoBanner from "@/components/sales/PromoBanner";
 import ProvicHero from "@/components/sales/ProvicHero";
 import BadgeStrip from "@/components/sales/BadgeStrip";
 import CommonMistakes from "@/components/sales/CommonMistakes";
 import LearnForReal from "@/components/sales/LearnForReal";
 import CourseModules from "@/components/sales/CourseModules";
+import FichaTecnica from "@/components/sales/FichaTecnica";
+import WhoIsItFor from "@/components/sales/WhoIsItFor";
 import ProvicFeatures from "@/components/sales/ProvicFeatures";
 import ProvicTeachers from "@/components/sales/ProvicTeachers";
 import TextTestimonials from "@/components/sales/TextTestimonials";
@@ -24,7 +25,11 @@ import Guarantee from "@/components/sales/Guarantee";
 import FinalCTA from "@/components/sales/FinalCTA";
 import Faq from "@/components/sales/Faq";
 import StickyMobileCTA from "@/components/sales/StickyMobileCTA";
-import { WHATSAPP_COURSE_MESSAGES } from "@/lib/links";
+import {
+  WHATSAPP_COURSE_MESSAGES,
+  WHATSAPP_GREETING_UPGRADE,
+  whatsappUrl,
+} from "@/lib/links";
 import {
   CONTEUDO,
   GUITPLAY_NA_FORMACAO,
@@ -38,6 +43,7 @@ import {
   formatarInteiroBRL,
   precoDaPagina,
   totalDosBonus,
+  valorDoUpgrade,
 } from "@/lib/ofertas";
 
 // Preço, bônus e checkout saem todos de src/lib/ofertas.ts — nenhum número
@@ -117,7 +123,7 @@ const bio = [
 const valueStackCoreItems = [
   "Curso PROVIC completo, com acesso vitalício",
   "VEM — Violão para Educadores Musicais: musicalização e aula em grupo",
-  "Organização e condução das aulas: como escolher o próximo passo de cada aluno",
+  "Organização e condução das aulas, uma aula do Módulo 0: como escolher o próximo passo de cada aluno",
   "As 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico",
   "Certificação de 45h após aprovação nas avaliações",
   "Atividades imprimíveis, PDFs e áudios para usar nas suas aulas",
@@ -161,7 +167,7 @@ export const faqs = [
   {
     question: "Qual a diferença entre esta formação e o curso para estudantes?",
     answer:
-      "A turma de Estudantes traz as 3 Trilhas — Infantil, Iniciantes e Clássico — para quem quer aprender a tocar. A Formação de Professor traz tudo isso mais o método PROVIC, o VEM, o módulo de organização e condução das aulas, os bônus de carreira e a certificação de 45 horas. Quem já é aluno pode fazer o upgrade pelo WhatsApp, pagando só a diferença.",
+      "A turma de Estudantes traz as 3 Trilhas — Infantil, Iniciantes e Clássico — para quem quer aprender a tocar. A Formação de Professor traz tudo isso mais o método PROVIC (com a aula de organização e condução das aulas, no Módulo 0), o VEM, os bônus de carreira e a certificação de 45 horas. Quem já é aluno pode fazer o upgrade pelo WhatsApp, pagando só a diferença.",
   },
   {
     question: "Como é o acesso ao curso?",
@@ -181,7 +187,7 @@ export const faqs = [
   {
     question: "Professores sem experiência conseguem implementar?",
     answer:
-      "Sim! O curso possui muitos vídeos muito bem estruturados, que servem inclusive leigos ou para pais e mães que queiram aprender violão e ensinar para seus filhos.",
+      "Sim. Os vídeos são estruturados para quem está começando a dar aulas, passo a passo. Se você é pai ou mãe e quer só ensinar o seu filho, a oferta de Estudantes atende por um valor menor: a Formação é para quem ensina ou vai ensinar.",
   },
   {
     question: "Onde esse Método já foi aplicado? Realmente funciona?",
@@ -216,7 +222,7 @@ export const faqs = [
   {
     question: "Como são as avaliações do curso PROVIC?",
     answer:
-      "São de 3 tipos: 1 – Perguntas de múltipla escolha dentro da área de membros; 2 – Avaliações escritas; 3 – Vídeos enviados para avaliação.",
+      "São de 3 tipos: 1 – Perguntas de múltipla escolha dentro da área de membros; 2 – Avaliações escritas; 3 – Vídeos enviados para avaliação. Aprovado nas três, você recebe o certificado de 45 horas, emitido pelo Amigo Violão em até 15 dias.",
   },
   {
     question: "O curso é online ou ao vivo?",
@@ -231,7 +237,7 @@ export const faqs = [
   {
     question: "O que exatamente está incluído?",
     answer:
-      "A formação docente (PROVIC, VEM e o módulo de organização e condução das aulas), as 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico, com 14 cursos entre elas — a certificação de 45 horas, 12 meses do GuitPlay no plano Professor, a licença de uso de todo o material do Amigo Violão em PDF com os seus alunos, a comunidade de professores e os bônus de carreira: o Calendário do Professor, o Guia de Precificação e Captação de Alunos e o Kit de Credenciamento.",
+      "A formação docente (o PROVIC, com a aula de organização e condução das aulas no Módulo 0, e o VEM), as 3 Trilhas de Aplicação completas — Infantil, Iniciantes e Clássico, com 14 cursos entre elas — a certificação de 45 horas, 12 meses do GuitPlay no plano Professor, a licença de uso de todo o material do Amigo Violão em PDF com os seus alunos, a comunidade de professores e os bônus de carreira: o Calendário do Professor, o Guia de Precificação e Captação de Alunos e o Kit de Credenciamento.",
   },
   {
     question: "O que é o GuitPlay e como funciona o ano grátis?",
@@ -275,7 +281,7 @@ export const courseJsonLd = {
   "@type": "Course",
   name: "Curso PROVIC - Professor de Violão para Crianças",
   description:
-    "Seja um professor de violão mais reconhecido e valorize suas aulas, reduzindo a desmotivação e desistências. Curso PROVIC com o professor Ricardo Novais.",
+    "Formação online para professores de violão para crianças, com o professor Ricardo Novais: método PROVIC, VEM, as 3 trilhas de aplicação, certificado de 45 horas e 12 meses de GuitPlay. Acesso vitalício.",
   url: "https://amigoviolao.com/cursos/professores",
   inLanguage: "pt-BR",
   provider: {
@@ -304,6 +310,113 @@ export const faqJsonLd = {
   })),
 };
 
+const TOTAL_CURSOS = TRILHAS.reduce((soma, t) => soma + t.cursos.length, 0);
+
+// Público decidido pelo Ricardo em 14/12/2026: quem ensina ou vai ensinar.
+// Pai que só quer ensinar o filho vai para Estudantes.
+const paraQuemE = [
+  "Professores de violão que dão ou vão dar aulas para crianças;",
+  "Músicos que querem começar a dar aulas, mesmo sem experiência didática;",
+  "Educadores musicais que usam o violão na musicalização e em aulas em grupo;",
+  "Professores que também ensinam iniciantes adolescentes e adultos.",
+];
+
+const paraQuemNaoE = [
+  "Para quem só quer aprender a tocar, ou para o pai e a mãe que querem ensinar só o próprio filho: a oferta de Estudantes traz as mesmas três trilhas por um valor menor.",
+  "Para quem procura aulas ao vivo: as aulas são gravadas, e as dúvidas são tiradas na comunidade de professores e pelo WhatsApp.",
+];
+
+const linkFicha =
+  "font-semibold text-primary-dark underline decoration-primary-dark/30 underline-offset-2 hoverable:decoration-primary-dark";
+
+/**
+ * Ficha técnica (auditoria do Muse, 11/12/2026): o que um professor precisa
+ * para comparar a Formação com Estudantes e com outros cursos, no topo e em
+ * texto. Aulas e horas: contagem do Hotmart Club em ofertas.ts (CONTEUDO).
+ */
+const totalParcelado = Math.round(preco.parcelas * preco.parcela * 100) / 100;
+const ficha = [
+  {
+    rotulo: "Para quem é",
+    valor:
+      "Quem ensina ou vai ensinar violão: professores, músicos que querem dar aulas e educadores musicais. Não exige formação prévia nem leitura de partitura.",
+  },
+  {
+    rotulo: "Professor",
+    valor:
+      "Ricardo Novais, bacharel em violão pela UFMG, que ensina violão há 20 anos e criou o método Amigo Violão.",
+  },
+  {
+    rotulo: "PROVIC (Professor de Violão para Crianças)",
+    valor: `O método de ensino: ${CONTEUDO.provic.modulos} módulos, ${CONTEUDO.provic.aulas} videoaulas, cerca de ${formatarDuracao(CONTEUDO.provic.segundos)} de aula. Com os bônus, ${CONTEUDO.provicComBonus.aulas} videoaulas e ${formatarDuracao(CONTEUDO.provicComBonus.segundos)}. A aula de organização e condução das aulas está no Módulo 0.`,
+  },
+  {
+    rotulo: "VEM (Violão para Educadores Musicais)",
+    valor: `Musicalização e aula em grupo com o violão: ${CONTEUDO.vem.aulas} videoaulas, cerca de ${formatarDuracao(CONTEUDO.vem.segundos)} de aula.`,
+  },
+  {
+    rotulo: "Para aplicar com os alunos",
+    valor: `As 3 trilhas completas, Infantil, Iniciantes e Clássico: ${TOTAL_CURSOS} cursos com o repertório e o material que você leva para a sala de aula.`,
+  },
+  {
+    rotulo: "Certificado",
+    valor:
+      "45 horas, depois da aprovação nas avaliações: múltipla escolha, prova escrita e vídeos corrigidos. Emitido pelo Amigo Violão em até 15 dias.",
+  },
+  {
+    rotulo: "GuitPlay",
+    valor: `${GUITPLAY_NA_FORMACAO.meses} meses do plano ${GUITPLAY_NA_FORMACAO.plano} inclusos. Depois, você assina se quiser; senão, a conta segue no plano gratuito.`,
+  },
+  {
+    rotulo: "Licença dos PDFs",
+    valor:
+      "Todo o material do Amigo Violão em PDF para usar com os seus alunos. A licença é pessoal: não inclui revender, publicar nem repassar a outros professores.",
+  },
+  {
+    rotulo: "Formato e acesso",
+    valor:
+      "Aulas gravadas na Hotmart, no navegador, no app ou na TV. Acesso vitalício.",
+  },
+  {
+    rotulo: "Suporte",
+    valor: "Comunidade de professores e WhatsApp.",
+  },
+  {
+    rotulo: "Preço",
+    valor: (
+      <>
+        {formatarBRL(preco.aVista)} à vista ou {preco.parcelas}x de{" "}
+        {formatarBRL(preco.parcela)} (total {formatarBRL(totalParcelado)}).{" "}
+        <a href="#comprar" className={linkFicha}>
+          Ver o preço
+        </a>
+      </>
+    ),
+  },
+  {
+    rotulo: "Já é aluno de Estudantes?",
+    valor: (
+      <>
+        Você passa para a Formação pagando só a diferença,{" "}
+        {formatarBRL(valorDoUpgrade())}, pelo{" "}
+        <a href={whatsappUrl(WHATSAPP_GREETING_UPGRADE)} className={linkFicha}>
+          WhatsApp
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    rotulo: "Garantia",
+    valor: "30 dias, incondicional, pedida pela própria Hotmart.",
+  },
+  {
+    rotulo: "Nome na Hotmart",
+    valor:
+      "NAVE AMIGO VIOLÃO, a plataforma que reúne os cursos. É o nome que aparece no checkout e no recibo.",
+  },
+];
+
 /**
  * A página de venda da formação de professores. A rota /cursos/professores a
  * usa como está; a página de obrigado de um material grátis passa `topo` (o
@@ -329,36 +442,20 @@ export default function PaginaProfessores({
         />
         <ProvicHero />
         <BadgeStrip badges={badges} />
-
-        <CommonMistakes
-          headingHighlight="4 Erros Principais do Ensino"
-          headingRest="do Violão para Crianças:"
-          highlightColor="primary"
-          items={mistakes}
-          image={{
-            src: "/images/legacy/ilustracao-1.webp",
-            alt: "Ilustração de material de estudo de violão",
-            width: 640,
-            height: 701,
-          }}
+        <FichaTecnica
+          heading="A formação em resumo"
+          intro="A Formação de Professores tem tudo o que a oferta de Estudantes tem, mais a formação para ensinar: o PROVIC, o VEM, o certificado, o GuitPlay e a licença dos PDFs."
+          itens={ficha}
         />
-
-        <div className="bg-white py-2">
-          <hr className="mx-auto max-w-4xl border-primary/40" />
-        </div>
-
-        <LearnForReal
-          headingHighlight="aulas de violão:"
-          headingRest="Seja eficiente nas suas"
-          highlightPosition="second"
-          paragraph="O que o Professor de Violão credenciado na metodologia Amigo Violão sabe fazer, é identificar as músicas e atividades certas para cada momento de seus alunos. E isso requer conhecimentos de ordem prática e conceitual. Cada aluno trás seus sonhos e desejos, que não devem ser ignorados, mas sim incorporados à didática e às estratégias de aula."
+        <WhoIsItFor
+          audience={paraQuemE}
+          notFor={paraQuemNaoE}
           image={{
             src: "/images/legacy/ilustracao-iii.webp",
             alt: "Ilustração de professor ensinando violão",
             width: 640,
             height: 497,
           }}
-          imagePosition="left"
         />
 
         <CourseModules
@@ -391,22 +488,49 @@ export default function PaginaProfessores({
           subheading="Se você não pretende dar aulas, Estudantes já entrega as três trilhas por um valor menor. O que só existe aqui é a formação para ensinar."
         />
 
+        <CommonMistakes
+          headingHighlight="4 Erros Principais do Ensino"
+          headingRest="do Violão para Crianças:"
+          highlightColor="primary"
+          items={mistakes}
+          image={{
+            src: "/images/legacy/ilustracao-1.webp",
+            alt: "Ilustração de material de estudo de violão",
+            width: 640,
+            height: 701,
+          }}
+        />
+
+        <div className="bg-white py-2">
+          <hr className="mx-auto max-w-4xl border-primary/40" />
+        </div>
+
+        <LearnForReal
+          headingHighlight="aulas de violão:"
+          headingRest="Seja eficiente nas suas"
+          highlightPosition="second"
+          paragraph="O que o Professor de Violão credenciado na metodologia Amigo Violão sabe fazer é identificar as músicas e atividades certas para cada momento de seus alunos. E isso requer conhecimentos de ordem prática e conceitual. Cada aluno traz seus sonhos e desejos, que não devem ser ignorados, mas sim incorporados à didática e às estratégias de aula."
+          image={{
+            src: "/images/legacy/ilustracao-iii.webp",
+            alt: "Ilustração de professor ensinando violão",
+            width: 640,
+            height: 497,
+          }}
+          imagePosition="left"
+        />
+
         <ProvicFeatures />
 
-        <ProvicTeachers />
-        <ProfessorsShowcase />
-        <TextTestimonials />
-        <ImageTestimonials />
-
-        {/* A frase "o curso te ensina a ensinar / os bônus te ensinam a viver
-            disso" saiu daqui e foi para dentro do ValueStack, encostada na
-            lista de bônus: solta no meio da página ela prometia bônus que só
-            apareciam duas seções depois. */}
         <About
           paragraphs={bio}
           whatsappMessage={WHATSAPP_COURSE_MESSAGES.professores}
           seam={false}
         />
+
+        <ProvicTeachers />
+        <ProfessorsShowcase />
+        <TextTestimonials />
+        <ImageTestimonials />
 
         <ValueStack
           heading="Tudo o que você recebe hoje:"

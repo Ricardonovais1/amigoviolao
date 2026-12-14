@@ -7,9 +7,9 @@ import PaginaProfessores, { courseJsonLd, faqJsonLd } from "@/components/sales/p
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cursos/professores" },
-  title: "Curso PROVIC - Professor de Violão para Crianças - Amigo Violão",
+  title: "Formação de Professores de Violão para Crianças (PROVIC) - Amigo Violão",
   description:
-    "Seja um professor de violão mais reconhecido e valorize suas aulas, reduzindo a desmotivação e desistências. Curso PROVIC com o professor Ricardo Novais.",
+    "Formação online para professores de violão para crianças, com o professor Ricardo Novais: método PROVIC, VEM, as 3 trilhas de aplicação, certificado de 45 horas e 12 meses de GuitPlay. Acesso vitalício.",
 };
 
 export default function CursoParaProfessoresPage() {
